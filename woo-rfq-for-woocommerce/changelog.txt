@@ -1,4 +1,7 @@
 === Changelog ==
+= 2.4.18 11/25/2026 =
+fix the quote order message field for security issue.
+remove all htmal tags from message
 
 = 2.4.17 10/7/2026 =
 fix the caching issue.

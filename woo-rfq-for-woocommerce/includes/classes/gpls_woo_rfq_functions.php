@@ -1615,7 +1615,7 @@ if (!class_exists('gpls_woo_rfq_functions')) {
                 $order->set_payment_method("gpls-rfq");
 
                 if (isset($_POST['rfq_message'])) {
-                    $message = trim(sanitize_text_field(wp_unslash($_POST['rfq_message'])));
+                    $message = trim(sanitize_text_field(wp_unslash(wp_strip_all_tags($_POST['rfq_message']))));
                 } else {
                     $message = "";
                 }
@@ -2042,7 +2042,7 @@ if (!class_exists('gpls_woo_rfq_functions')) {
                 $order->set_payment_method("gpls-rfq");
 
                 if (isset($_POST['rfq_message'])) {
-                    $message = sanitize_text_field(wp_unslash($_POST['rfq_message']));
+                    $message = sanitize_text_field(wp_unslash(wp_strip_all_tags($_POST['rfq_message'])));
                 } else {
                     $message = "";
                 }

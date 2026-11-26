@@ -1280,7 +1280,6 @@ if (!function_exists('gpls_woo_rfq_main_after_setup_theme')) {
 
 
                         if ( class_exists( 'Kinsta\Cache' ) ) {
-
                             Kinsta\Cache::get_instance()->purge_complete_cache();
                         }
                     }
