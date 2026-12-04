@@ -1,4 +1,11 @@
 <?php
+/**
+ * RFQ account password field
+ *
+ * This template can be overridden by copying it to yourtheme/woocommerce/woo-rfq/account_password.php.
+ *
+ * @version 1
+ */
 
 
 if ( ! defined( 'ABSPATH' ) ) {

@@ -2,12 +2,13 @@
 /**
  * Plugin Name: NP Quote Request for WooCommerce
  * Description: NP Quote Request for WooCommerce enables your customers to easily submit a quote request to your WooCommerce store. It is very flexible and can be used in a variety of store settings. NP Quote Request for WooCommerce enables you to generate leads and engage with your customers!
- * Version: 2.4.18
+ * Version: 2.4.19
  * Contributors: Neah Plugins,gplsaver
  * Author: Neah Plugins
  * Author URI: https://www.neahplugins.com/
  * Donate link: https://www.neahplugins.com/
  * Requires at least: 6.3
+ * Requires Plugins: woocommerce
  * Tested up to: 7.1.5
  * Requires PHP: 7.4
  * WC tested up to: 11.3.1
@@ -33,7 +34,8 @@ if (!defined('ABSPATH')) {
 }
 
 
-if (!defined('gpls_woo_rfq_DIR')) {
+function gpls_woo_rfq_define_constants()
+{
 //   WordPress.WP.I18n.NoEmptyStrings
 //   WordPress.WP.I18n.NonSingularStringLiteralText
 
@@ -133,13 +135,6 @@ if (!defined('gpls_woo_rfq_DIR')) {
 
 
 
-require_once(gpls_woo_rfq_DIR . 'wp-session-manager/wp-session-manager.php');
-require_once(ABSPATH . 'wp-includes/class-phpass.php');
-
-require_once(gpls_woo_rfq_DIR . 'includes/classes/checkout/gpls_woo_rfq_ncheckout.php');
-require_once(ABSPATH . 'wp-admin/includes/plugin.php');
-
-
 if (!function_exists('gpls_woo_rfq_check_base_correct_info_plugins')) {
     function gpls_woo_rfq_check_base_correct_info_plugins()
     {
@@ -234,13 +229,6 @@ if (!function_exists('gpls_woo_rfq_check_base_correct_info_plugins')) {
 }
 
 
-require_once(ABSPATH . 'wp-admin/includes/plugin.php');
-
-if (is_admin()) {
-  //  add_action('admin_notices', 'gpls_woo_rfq_check_base_correct_info_plugins', 1000);
-
-}
-
 add_action(
     'before_woocommerce_init',
     function () {
@@ -257,24 +245,31 @@ add_action(
 
 
 
-require_once(gpls_woo_rfq_DIR . 'includes/classes/gpls_woo_rfq_functions.php');
-require_once(plugin_dir_path(__FILE__) . '/woo-rfq-includes/woo-rfq-functions.php');
+add_action('woocommerce_loaded', 'gpls_woo_rfq_bootstrap');
 
-
-if (!is_admin()) {
-    if (rfqtk_first_main()) return 0;
-}
-
-
-//require_once(gpls_woo_rfq_DIR . 'includes/classes/checkout/gpls_woo_rfq_ncheckout.php');
-
-
-add_action('plugins_loaded', 'GPLS_WOO_RFQ_Main', 400);
-
-// if (function_exists('is_plugin_active')) {
-//if (class_exists('is_plugin_active'))
+function gpls_woo_rfq_bootstrap()
 {
-    //  GPLS_WOO_RFQ_Main();
+    if (!defined('gpls_woo_rfq_DIR')) {
+        gpls_woo_rfq_define_constants();
+    }
+
+    // RFQ Plus may have loaded the shared session manager already.
+    if (!function_exists('gpls_woo_get_session')) {
+        require_once(gpls_woo_rfq_DIR . 'wp-session-manager/wp-session-manager.php');
+    }
+    require_once(ABSPATH . 'wp-includes/class-phpass.php');
+    require_once(ABSPATH . 'wp-admin/includes/plugin.php');
+    require_once(gpls_woo_rfq_DIR . 'includes/classes/checkout/gpls_woo_rfq_ncheckout.php');
+    require_once(gpls_woo_rfq_DIR . 'includes/classes/gpls_woo_rfq_functions.php');
+    require_once(gpls_woo_rfq_DIR . 'woo-rfq-includes/woo-rfq-functions.php');
+
+    if (!is_admin() && rfqtk_first_main()) {
+        return;
+    }
+
+    add_action('plugins_loaded', 'GPLS_WOO_RFQ_Main', 400);
+    GPLS_WOO_RFQ::init();
+    gpls_woo_rfq_maybe_upgrade_schema();
 }
 
 function GPLS_WOO_RFQ_Main()
@@ -312,7 +307,11 @@ class GPLS_WOO_RFQ
             add_filter('woocommerce_payment_gateways', 'add_gpls_woo_rfq_class', 1, 1);
 
 
-            add_action('woocommerce_blocks_loaded', array(__CLASS__, 'gplswoo_gateway_rfq_block_support'));
+            if (did_action('woocommerce_blocks_loaded')) {
+                self::gplswoo_gateway_rfq_block_support();
+            } else {
+                add_action('woocommerce_blocks_loaded', array(__CLASS__, 'gplswoo_gateway_rfq_block_support'));
+            }
         }
     }
 
@@ -758,7 +757,10 @@ class GPLS_WOO_RFQ
 //  
 
         $status_label = get_option('settings_gpls_woo_rfq_quote_request_label', 'Quote Request');
-        $status_label = __($status_label, 'rfqtk');
+        // Potential stored XSS: older WooCommerce templates render this saved status label as HTML.
+        // $status_label = __($status_label, 'rfqtk');
+        // Fix: sanitize the translated label as plain text before WooCommerce receives it.
+        $status_label = is_string($status_label) ? sanitize_text_field(__($status_label, 'rfqtk')) : '';
 
         if ($status_label == '') {
             $status_label = __('Quote Request', 'woo-rfq-for-woocommerce');
@@ -867,6 +869,14 @@ class GPLS_WOO_RFQ
     }
 
 
+    private function enqueue_custom_quote_css($css)
+    {
+        // A closing style tag can turn stored CSS into HTML on older WordPress versions.
+        if (is_string($css) && $css !== '' && stripos($css, '</style') === false) {
+            wp_add_inline_style('url_gpls_wh_css', $css);
+        }
+    }
+
     public function gpls_woo_rfq_enqueue_scripts()
     {
 
@@ -938,10 +948,13 @@ class GPLS_WOO_RFQ
                     wp_enqueue_style('url_gpls_wh_css', $url_gpls_wh_css, array(), filemtime( __FILE__ ));
 
                     if (class_exists('GPLS_WOO_RFQ_PLUS')) {
-                        $custom_extra_css = get_option('rfq_cart_hide_quote_extra_css', '');
-                        if ($custom_extra_css != '') {
-                            wp_add_inline_style('url_gpls_wh_css', $custom_extra_css);
-                        }
+                        // Potential stored XSS: older WordPress versions print this saved option inside a style element.
+                        // $custom_extra_css = get_option('rfq_cart_hide_quote_extra_css', '');
+                        // if ($custom_extra_css != '') {
+                        //     wp_add_inline_style('url_gpls_wh_css', $custom_extra_css);
+                        // }
+                        // Fix: enqueue the CSS only if it cannot close the style element.
+                        $this->enqueue_custom_quote_css(get_option('rfq_cart_hide_quote_extra_css', ''));
 
                         if ($GLOBALS["gpls_woo_rfq_checkout_option"] == "rfq"
                                 && get_option('settings_gpls_woo_rfq_hide_visitor_add_to_quote_cart', 'no') == 'yes' &&
@@ -1088,10 +1101,13 @@ class GPLS_WOO_RFQ
                             wp_enqueue_style('url_gpls_wh_css', $url_gpls_wh_css, array(), filemtime( __FILE__ ));
 
                             if (class_exists('GPLS_WOO_RFQ_PLUS')) {
-                                $custom_extra_css = get_option('rfq_cart_hide_quote_extra_css', '');
-                                if ($custom_extra_css != '') {
-                                    wp_add_inline_style('url_gpls_wh_css', $custom_extra_css);
-                                }
+                                // Potential stored XSS: older WordPress versions print this saved option inside a style element.
+                                // $custom_extra_css = get_option('rfq_cart_hide_quote_extra_css', '');
+                                // if ($custom_extra_css != '') {
+                                //     wp_add_inline_style('url_gpls_wh_css', $custom_extra_css);
+                                // }
+                                // Fix: enqueue the CSS only if it cannot close the style element.
+                                $this->enqueue_custom_quote_css(get_option('rfq_cart_hide_quote_extra_css', ''));
                                 if ($GLOBALS["gpls_woo_rfq_checkout_option"] == "rfq"
                                         && get_option('settings_gpls_woo_rfq_hide_visitor_add_to_quote_cart', 'no') == 'yes' &&
                                     function_exists('wp_get_current_user') && !wp_get_current_user()->exists()
@@ -1142,10 +1158,13 @@ class GPLS_WOO_RFQ
                             wp_enqueue_style('url_gpls_wh_css', $url_gpls_wh_css, array(), filemtime( __FILE__ ));
 
                             if (class_exists('GPLS_WOO_RFQ_PLUS')) {
-                                $custom_extra_css = get_option('rfq_cart_hide_quote_extra_css', '');
-                                if ($custom_extra_css != '') {
-                                    wp_add_inline_style('url_gpls_wh_css', $custom_extra_css);
-                                }
+                                // Potential stored XSS: older WordPress versions print this saved option inside a style element.
+                                // $custom_extra_css = get_option('rfq_cart_hide_quote_extra_css', '');
+                                // if ($custom_extra_css != '') {
+                                //     wp_add_inline_style('url_gpls_wh_css', $custom_extra_css);
+                                // }
+                                // Fix: enqueue the CSS only if it cannot close the style element.
+                                $this->enqueue_custom_quote_css(get_option('rfq_cart_hide_quote_extra_css', ''));
                                 $gpls_woo_rfq_url_wh = plugin_dir_url(WP_PLUGIN_DIR . '/rfqtk/rfqtk.php');
                                 $gpls_woo_rfq_url_wh_css = $gpls_woo_rfq_url_wh . 'assets/css/gpls_wh_rfqtk.css';
                                 wp_enqueue_style('url_gpls_wh_css2', $gpls_woo_rfq_url_wh_css, array(),filemtime( __FILE__ ));
@@ -1302,10 +1321,13 @@ class GPLS_WOO_RFQ
                             wp_enqueue_style('url_gpls_wh_css', $url_gpls_wh_css, array(), filemtime( __FILE__ ));
 
                             if (class_exists('GPLS_WOO_RFQ_PLUS')) {
-                                $custom_extra_css = get_option('rfq_cart_hide_quote_extra_css', '');
-                                if ($custom_extra_css != '') {
-                                    wp_add_inline_style('url_gpls_wh_css', $custom_extra_css);
-                                }
+                                // Potential stored XSS: older WordPress versions print this saved option inside a style element.
+                                // $custom_extra_css = get_option('rfq_cart_hide_quote_extra_css', '');
+                                // if ($custom_extra_css != '') {
+                                //     wp_add_inline_style('url_gpls_wh_css', $custom_extra_css);
+                                // }
+                                // Fix: enqueue the CSS only if it cannot close the style element.
+                                $this->enqueue_custom_quote_css(get_option('rfq_cart_hide_quote_extra_css', ''));
 
                                 if ($GLOBALS["gpls_woo_rfq_checkout_option"] == "rfq" && get_option('settings_gpls_woo_rfq_hide_visitor_add_to_quote_cart', 'no') == 'yes' &&
                                     function_exists('wp_get_current_user') && !wp_get_current_user()->exists()
@@ -1339,10 +1361,13 @@ class GPLS_WOO_RFQ
                             wp_enqueue_style('url_gpls_wh_css', $url_gpls_wh_css, array(), filemtime( __FILE__ ));
 
                             if (class_exists('GPLS_WOO_RFQ_PLUS')) {
-                                $custom_extra_css = get_option('rfq_cart_hide_quote_extra_css', '');
-                                if ($custom_extra_css != '') {
-                                    wp_add_inline_style('url_gpls_wh_css', $custom_extra_css);
-                                }
+                                // Potential stored XSS: older WordPress versions print this saved option inside a style element.
+                                // $custom_extra_css = get_option('rfq_cart_hide_quote_extra_css', '');
+                                // if ($custom_extra_css != '') {
+                                //     wp_add_inline_style('url_gpls_wh_css', $custom_extra_css);
+                                // }
+                                // Fix: enqueue the CSS only if it cannot close the style element.
+                                $this->enqueue_custom_quote_css(get_option('rfq_cart_hide_quote_extra_css', ''));
                                 if ($GLOBALS["gpls_woo_rfq_checkout_option"] == "rfq" && get_option('settings_gpls_woo_rfq_hide_visitor_add_to_quote_cart', 'no') == 'yes' &&
                                     function_exists('wp_get_current_user') && !wp_get_current_user()->exists()
                                     && function_exists('gpls_woo_rfq_get_catalog_button_qty_css')
@@ -1741,30 +1766,40 @@ jQuery( '.wc-item-meta-label' ).attr('style','visibility: collapse');
 
         $table_fixed = get_option('settings_gpls_notable_fix22w54e', 'no');
 
-        if ($table_fixed == 'no') {
-
-            GPLS_WOO_RFQ_activation();
+        // SQL migration issue: the upgrade flag was written even when table repair failed.
+        // if ($table_fixed == 'no') {
+        //     GPLS_WOO_RFQ_activation();
+        //     update_option('settings_gpls_notable_fix22w54e', 'yes');
+        // }
+        // Fix: record completion only after successful schema verification.
+        if ($table_fixed == 'no' && GPLS_WOO_RFQ_activation()) {
             update_option('settings_gpls_notable_fix22w54e', 'yes');
-
         }
     }
 
 
 }
 
-GPLS_WOO_RFQ::init();
-
 register_activation_hook(__FILE__, 'GPLS_WOO_RFQ_activation');
 
 function GPLS_WOO_RFQ_activation()
 {
+    if (!class_exists('WooCommerce')) {
+        return false;
+    }
+
     require_once(ABSPATH . 'wp-admin/includes/upgrade.php');
 
     global $wpdb;
-    $wpdb_collate = $wpdb->collate;
-    $charset = $wpdb->charset;
+    // SQL schema issue: an unset collation or charset produced an incomplete clause.
+    // $wpdb_collate = $wpdb->collate;
+    // $charset = $wpdb->charset;
+    // Fix: let WordPress omit unavailable charset or collation settings.
+    $charset_collate = $wpdb->get_charset_collate();
 
-
+    // SQL schema issue (sessions): dbDelta() reads IF as the table name.
+    // Strict SQL modes can also reject the zero updated timestamp default.
+    /*
     $str = "CREATE TABLE IF NOT EXISTS {$wpdb->base_prefix}npxyz2021_sessions (
      `option_id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
      `option_name` varchar(191)  NOT NULL,
@@ -1776,11 +1811,23 @@ function GPLS_WOO_RFQ_activation()
      PRIMARY KEY (`option_id`),
      UNIQUE KEY `option_name` (`option_name`)
    )  CHARSET={$charset} COLLATE={$wpdb_collate};";
+    */
+    // Fix: pass the actual table name and use NULL for an unset updated timestamp in new columns.
+    $sessions_schema = "CREATE TABLE {$wpdb->base_prefix}npxyz2021_sessions (
+        `option_id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+        `option_name` varchar(191) NOT NULL,
+        `option_value` longtext DEFAULT NULL,
+        `expiration` bigint(20) NOT NULL,
+        `misc_value` longtext DEFAULT NULL,
+        `created` timestamp NOT NULL DEFAULT current_timestamp(),
+        `updated` timestamp NULL DEFAULT NULL,
+        PRIMARY KEY (`option_id`),
+        UNIQUE KEY `option_name` (`option_name`)
+    ) {$charset_collate};";
 
-
-    require_once(ABSPATH . 'wp-admin/includes/upgrade.php');
-    dbDelta($str);
-
+    // SQL schema issue (favorites): dbDelta() reads IF as the table name.
+    // Strict SQL modes can also reject the zero updated timestamp default.
+    /*
     $str = "CREATE TABLE IF NOT EXISTS {$wpdb->base_prefix}npxyzfavs (
       `fav_id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
   `user_id` bigint(20) NOT NULL,
@@ -1798,16 +1845,50 @@ function GPLS_WOO_RFQ_activation()
   PRIMARY KEY (`fav_id`),
   UNIQUE KEY `user_id_product_id` (`user_id`,`product_id`)
    )  CHARSET={$charset} COLLATE={$wpdb_collate};";
-    dbDelta($str);
+    */
+    // Fix: pass the actual table name and use NULL for an unset updated timestamp in new columns.
+    $favorites_schema = "CREATE TABLE {$wpdb->base_prefix}npxyzfavs (
+        `fav_id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+        `user_id` bigint(20) NOT NULL,
+        `product_id` bigint(20) DEFAULT NULL,
+        `user_first` varchar(50) DEFAULT NULL,
+        `user_last` varchar(50) DEFAULT NULL,
+        `user_email` varchar(254) NOT NULL,
+        `product_url` varchar(500) DEFAULT NULL,
+        `product_image` varchar(500) DEFAULT NULL,
+        `misc_value` varchar(1000) DEFAULT NULL,
+        `misc_value2` varchar(1000) DEFAULT NULL,
+        `misc_value3` varchar(1000) DEFAULT NULL,
+        `created` timestamp NOT NULL DEFAULT current_timestamp(),
+        `updated` timestamp NULL DEFAULT NULL,
+        PRIMARY KEY (`fav_id`),
+        UNIQUE KEY `user_id_product_id` (`user_id`, `product_id`)
+    ) {$charset_collate};";
+
+    // SQL schema issue: dbDelta() reports proposed changes even if execution fails.
+    // dbDelta($str); // Sessions.
+    // dbDelta($str); // Favorites.
+    // Fix: run both statements and verify that dbDelta() detects no pending changes.
+    $schema = array($sessions_schema, $favorites_schema);
+    dbDelta($schema);
+    return empty(dbDelta($schema, false));
 
 }
 
-$table_fixed = get_option('settings_gpls_fix_faves', 'no');
-
-if ($table_fixed == 'no')
+function gpls_woo_rfq_maybe_upgrade_schema()
 {
-    GPLS_WOO_RFQ_activation();
-    update_option('settings_gpls_fix_faves', 'yes');
+    // SQL migration issue: the old flag can report success even when a table was missing or incomplete.
+    // $table_fixed = get_option('settings_gpls_fix_faves', 'no');
+    // if ($table_fixed == 'no')
+    // {
+    //     GPLS_WOO_RFQ_activation();
+    //     update_option('settings_gpls_fix_faves', 'yes');
+    // }
+    // Fix: verify both tables before marking this schema version complete.
+    $table_fixed = get_option('settings_gpls_fix_faves_schema_2', 'no');
+    if ($table_fixed == 'no' && GPLS_WOO_RFQ_activation()) {
+        update_option('settings_gpls_fix_faves_schema_2', 'yes');
+    }
 }
 
 

@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: RFQ-ToolKit for WooCommerce\n"
-"POT-Creation-Date: 2026-07-16 14:34-0400\n"
+"POT-Creation-Date: 2026-12-04 00:17-0500\n"
 "PO-Revision-Date: 2016-11-16 11:45-0500\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -10,13 +10,12 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
-"X-Generator: Poedit 2.4.3\n"
+"X-Generator: Poedit 3.10\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-WPHeader: woo-rfq-for-woocommerce.php\n"
 "X-Poedit-SourceCharset: UTF-8\n"
-"X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;"
-"esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;"
-"_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
+"X-Poedit-KeywordsList: "
+"__;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
 "X-Poedit-SearchPath-0: .\n"
 "X-Poedit-SearchPathExcluded-0: *.js\n"
 
@@ -28,7 +27,6 @@ msgstr ""
 msgid "Enable quote requests for this product."
 msgstr ""
 
-#. Plugin Name of the plugin/theme
 #: includes/classes/admin/privacy/gpls_woo_rfq_privacy.php:33
 msgid "NP Quote Request for WooCommerce"
 msgstr ""
@@ -70,220 +68,233 @@ msgid ""
 "fields, date, name, address and email."
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:84
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:53
+msgid ""
+"You do not have permission to revert to classic Cart and Checkout pages. Please "
+"contact an administrator who can edit both pages."
+msgstr ""
+
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:80
+msgid ""
+"Cart and Checkout pages have been reverted to classic cart and checkout using "
+"shortcodes.\n"
+"              "
+msgstr ""
+
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:101
 msgid ""
 "<br />Cart and Checkout pages have been reverted to classic cart and checkout "
 "using shortcodes.<br /><br />\n"
 "              "
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:99
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:108
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:116
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:125
 msgid "General"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:100
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:109
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:117
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:126
 msgid "Labels"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:101
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:110
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:118
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:127
 msgid "Links"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:102
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:111
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:119
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:128
 msgid "Quote Request Page"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:103
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:112
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:120
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:129
 msgid "Quote Button"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:104
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:113
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:1002
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:121
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:130
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:1019
 msgid "Favorites"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:114
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:131
 msgid "Email & Proposal"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:123
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:140
 msgid "More Options"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:182
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:199
 msgid "Available in the Plus Version:"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:188
-#: woo-rfq-includes/woo-rfq-functions.php:992
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:205
+#: woo-rfq-includes/woo-rfq-functions.php:922
 msgid "Buy or request a quote at woocommerce checkout"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:189
-#: woo-rfq-includes/woo-rfq-functions.php:993
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:206
+#: woo-rfq-includes/woo-rfq-functions.php:923
 msgid "Allow the choice to purchase or request a quote at WooCommerce checkout."
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:196
-#: woo-rfq-includes/woo-rfq-functions.php:1000
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:213
+#: woo-rfq-includes/woo-rfq-functions.php:930
 msgid "Buy or request a quote based on items in the cart"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:196
-#: woo-rfq-includes/woo-rfq-functions.php:1000
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:213
+#: woo-rfq-includes/woo-rfq-functions.php:930
 msgid ""
 "If the cart contains a \"quote item\", then customer can only request a quote."
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:202
-#: woo-rfq-includes/woo-rfq-functions.php:1006
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:219
+#: woo-rfq-includes/woo-rfq-functions.php:936
 msgid ""
 "Enable role based price visibility and checkout options at WooCommerce checkout:"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:210
-#: woo-rfq-includes/woo-rfq-functions.php:1014
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:227
+#: woo-rfq-includes/woo-rfq-functions.php:944
 msgid "Bulk action for stores with large number of products:"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:212
-#: woo-rfq-includes/woo-rfq-functions.php:1016
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:229
+#: woo-rfq-includes/woo-rfq-functions.php:946
 msgid ""
 "Bulk enable/disable quote items, \"Hide Add to Cart\", \"Hide Price\"  by "
 "category."
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:220
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:237
 msgid "Use Google ReCAPTCHA for quote request:"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:226
-#: woo-rfq-includes/woo-rfq-functions.php:1030
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:243
+#: woo-rfq-includes/woo-rfq-functions.php:960
 msgid ""
 "Allow visitors to pay for an order without having to log on first (guest pay)."
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:232
-#: woo-rfq-includes/woo-rfq-functions.php:1036
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:249
+#: woo-rfq-includes/woo-rfq-functions.php:966
 msgid "Enable price visibility by IP address."
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:239
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:314
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:398
-#: woo-rfq-includes/woo-rfq-functions.php:1043
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:256
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:331
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:415
+#: woo-rfq-includes/woo-rfq-functions.php:973
 msgid "And more!"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:250
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:267
 msgid "Get Quote Request Plus For WooCommerce!"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:286
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:303
 msgid "Available in the Cart & Quote to PDF For WooCommerce :"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:293
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:310
 msgid "PDF Attachments"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:293
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:310
 msgid "Include a PDF version of the quote to in the quote email"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:300
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:317
 msgid "WooCommerce cart to Quote"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:300
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:317
 msgid "Export the cart to a PDF download and optionally create a quote request."
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:307
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:324
 msgid "Include a custom form with the WooCommerce cart to Quote:"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:307
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:324
 msgid "Collect needed information to prepare a quote for the customer."
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:325
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:342
 msgid "Try cart & quote to PDF for free!"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:362
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:379
 msgid "Available in File Upload Add-on:"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:368
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:385
 msgid "File Uploads:"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:369
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:386
 msgid ""
 "Allow your customers to upload documents that are linked to quote requests or "
 "orders."
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:376
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:393
 msgid "Google ReCAPTCHA:"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:376
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:393
 msgid "Optionally enable Google ReCAPTCHA for file uploads."
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:383
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:400
 msgid "Allow upload in multiple places:"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:384
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:401
 msgid ""
 "Quote Request page, checkout page, my accounts page, thank you page or at "
 "product level."
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:390
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:407
 msgid "Centralized File Repository:"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:391
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:408
 msgid "File repository to view and manage the uploaded files."
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:409
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:426
 msgid "GET File Upload For WooCommerce!"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:479
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:496
 msgid "RFQ-ToolKit General Options"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:481
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:498
 msgid "RFQ-ToolKit general options "
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:488
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:505
 msgid "Checkout Option"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:491
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:508
 msgid "Normal Checkout"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:492
-#: includes/classes/gateway/wc-gateway-gpls-request-quote.php:147
-#: woo-rfq-includes/woo-rfq-functions.php:327
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:509
+#: includes/classes/gateway/wc-gateway-gpls-request-quote.php:157
+#: woo-rfq-includes/woo-rfq-functions.php:257
 msgid "RFQ"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:493
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:510
 msgid ""
 "RFQ turns WooCommerce shopping cart into a request for quote.<br /> \n"
 "         In premium version there are additional options to buy or request the "
@@ -294,7 +305,7 @@ msgid ""
 "quote cart."
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:497
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:514
 msgid ""
 "Normal Checkout: If normal checkout, prices will be shown except for selected "
 "products<br />\n"
@@ -308,22 +319,22 @@ msgid ""
 "  "
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:508
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:525
 msgid "Always Show Product Prices With RFQ Checkout"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:510
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:527
 msgid ""
 "Applicable to RFQ checkout option only.<br /> Prices are shown for products but "
 "checkout is still a request for quote. Premium version show prices in the email "
 "and thank you page also."
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:516
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:533
 msgid "Show Prices With Normal Checkout"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:518
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:535
 msgid ""
 "Applicable to normal checkout option only.<br /> Prices are shown on the site "
 "but customer can inquire or checkout with selected products.< br />\n"
@@ -332,282 +343,282 @@ msgid ""
 "prices in the email and thank you page also"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:524
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:541
 msgid "Allow quote items when they are out of stock"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:526
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:543
 msgid "<br />Allow quote items when they are out of stock"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:531
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:548
 msgid "sold-out Message"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:540
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:557
 msgid "Hide Prices from Visitors"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:542
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:559
 msgid ""
 "Hide Prices From Visitor. Visitors who are not logged in can only submit a "
 "quotes request. <br />Enable guest checkout so the customers can submit requests "
 "as guest"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:557
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:574
 msgid "Optional: quote request order will be in the \"pending\" status."
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:559
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:576
 msgid ""
 "By default, the quote request order is created in the \"quote request\" status.</"
 "br>\n"
 "    if this option is selected the status will be \"pending\""
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:565
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:582
 msgid "No payment / Quote Request Note To Admin"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:570
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:587
 #: includes/classes/gateway/wc-gateway-gpls-request-quote.php:22
-#: woo-rfq-for-woocommerce.php:668 woo-rfq-for-woocommerce.php:764
+#: woo-rfq-for-woocommerce.php:667 woo-rfq-for-woocommerce.php:766
 msgid "Quote Request"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:601
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:618
 msgid "Custom Labels"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:603
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:620
 msgid "Manage labels and wordings"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:609
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:626
 msgid "Add To Cart Label"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:611
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:628
 msgid ""
 "Choose the text for \"Add to Cart\" - (Change to Add To Quote in RFQ Checkout)"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:612
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:621
-#: includes/classes/cart/gpls_woo_rfq_cart.php:2541
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:629
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:638
+#: includes/classes/cart/gpls_woo_rfq_cart.php:2659
 msgid "Add to Cart"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:618
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:635
 msgid "Add To Cart Again Label"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:620
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:637
 msgid ""
 "Choose the text for \"Already in the Cart\"- (Change to Add To Quote in RFQ "
 "Checkout) "
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:627
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:644
 msgid "Add To Quote Request Label"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:629
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:646
 msgid "Normal Checkout Only. Choose the text for \"Request Quote\""
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:630
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:639
-#: includes/classes/cart/gpls_woo_rfq_cart.php:1173
-#: includes/classes/cart/gpls_woo_rfq_cart.php:1288
-#: includes/classes/cart/gpls_woo_rfq_cart.php:1812
-#: includes/classes/cart/gpls_woo_rfq_cart.php:1817
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:647
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:656
+#: includes/classes/cart/gpls_woo_rfq_cart.php:1215
+#: includes/classes/cart/gpls_woo_rfq_cart.php:1329
+#: includes/classes/cart/gpls_woo_rfq_cart.php:1889
+#: includes/classes/cart/gpls_woo_rfq_cart.php:1894
 msgid "Add To Quote"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:636
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:653
 msgid "Add To Quote Request Again Label"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:638
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:655
 msgid "Normal Checkout Only. Choose the text for \"Already In Quote Request\""
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:645
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:662
 msgid "RFQ Checkout- Proceed To Submit Your Quote Label"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:647
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:664
 msgid "RFQ Checkout- Choose the text for \"Proceed To Submit Your Quote\""
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:648
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:658
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:665
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:675
 msgid "Proceed To Submit Your Quote"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:655
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:672
 msgid "Normal & RFQ Checkout - Submit Your Quote Label"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:657
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:674
 msgid ""
 "Normal & RFQ Checkout- Choose the text for \"Submit Your Request For Quote\""
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:665
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:668
-#: includes/classes/cart/gpls_woo_rfq_cart.php:1826
-#: includes/classes/gpls_woo_rfq_functions.php:843
-#: includes/classes/gpls_woo_rfq_functions.php:3390
-#: woocommerce/woo-rfq/link-to-cart-pages.php:9
-#: woocommerce/woo-rfq/link-to-cart-shop.php:8
-#: woocommerce/woo-rfq/link-to-cart.php:8
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:682
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:685
+#: includes/classes/cart/gpls_woo_rfq_cart.php:1903
+#: includes/classes/gpls_woo_rfq_functions.php:864
+#: includes/classes/gpls_woo_rfq_functions.php:3571
+#: woocommerce/woo-rfq/link-to-cart-pages.php:16
+#: woocommerce/woo-rfq/link-to-cart-shop.php:16
+#: woocommerce/woo-rfq/link-to-cart.php:16
 msgid "View List"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:667
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:684
 msgid "Choose the text for \"View Your Quote Cart\""
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:674
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:691
 msgid "Quote Request List Is Empty Label"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:676
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:693
 msgid "Choose the text for \"You Quote cart is empty and was not submitted\""
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:677
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:694
 msgid "You quote request list is empty and was not submitted"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:682
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:699
 msgid "Return To Shop In Quote Request Page"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:684
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:701
 msgid "Choose the text for \"Return To Shop In Quote Request Page\""
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:685
-#: woocommerce/woo-rfq/rfq-cart-empty.php:35
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:702
+#: woocommerce/woo-rfq/rfq-cart-empty.php:41
 #: woocommerce/woo-rfq/rfq-cart-favs-empty.php:35
 msgid "Return To Shop"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:690
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:707
 msgid "Product Was Added To The Quote Request"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:692
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:709
 msgid "Choose the text for \"Added to Quote List\""
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:693
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:710
 msgid "Product was successfully added to quote request."
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:698
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:715
 msgid "Your Request Has Been Submitted"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:700
-#: includes/classes/checkout/gpls_woo_rfq_checkout.php:287
-#: includes/classes/gpls_woo_rfq_functions.php:1553
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:717
+#: includes/classes/checkout/gpls_woo_rfq_checkout.php:291
+#: includes/classes/gpls_woo_rfq_functions.php:1726
 msgid "Your quote request has been successfully submitted!"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:701
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:718
 msgid "Your request has been successfully submitted!"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:706
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:723
 msgid "Your Quote Request List Is Currently Empty"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:709
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:726
 #: woocommerce/woo-rfq/rfq-cart-empty.php:22
 msgid "Your Quote Request List is Currently Empty."
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:714
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:717
-#: includes/classes/gpls_woo_rfq_functions.php:141
-#: includes/classes/gpls_woo_rfq_functions.php:923
-#: woocommerce/woo-rfq/rfq-cart.php:235
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:731
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:734
+#: includes/classes/gpls_woo_rfq_functions.php:163
+#: includes/classes/gpls_woo_rfq_functions.php:1059
+#: woocommerce/woo-rfq/rfq-cart.php:253
 msgid "Update Quote Request"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:722
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:725
-#: woocommerce/woo-rfq/rfq-cart.php:288
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:739
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:742
+#: woocommerce/woo-rfq/rfq-cart.php:326
 msgid "Customer Information"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:730
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:733
-#: includes/classes/cart/gpls_woo_rfq_cart.php:1075
-#: includes/classes/cart/gpls_woo_rfq_cart.php:1097
-#: includes/classes/cart/gpls_woo_rfq_cart.php:1126
-#: includes/classes/cart/gpls_woo_rfq_cart.php:1377
-#: includes/classes/cart/gpls_woo_rfq_cart.php:2271
-#: includes/classes/cart/gpls_woo_rfq_cart.php:2324
-#: includes/classes/cart/gpls_woo_rfq_cart.php:2377
-#: includes/classes/cart/gpls_woo_rfq_cart.php:2653
-#: includes/classes/cart/gpls_woo_rfq_cart.php:2676
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:747
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:750
+#: includes/classes/cart/gpls_woo_rfq_cart.php:1119
+#: includes/classes/cart/gpls_woo_rfq_cart.php:1140
+#: includes/classes/cart/gpls_woo_rfq_cart.php:1168
+#: includes/classes/cart/gpls_woo_rfq_cart.php:1418
+#: includes/classes/cart/gpls_woo_rfq_cart.php:2360
+#: includes/classes/cart/gpls_woo_rfq_cart.php:2423
+#: includes/classes/cart/gpls_woo_rfq_cart.php:2486
+#: includes/classes/cart/gpls_woo_rfq_cart.php:2765
+#: includes/classes/cart/gpls_woo_rfq_cart.php:2787
 msgid "Read more"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:738
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:755
 msgid "Select Options"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:741
-#: includes/classes/cart/gpls_woo_rfq_cart.php:1313
-#: includes/classes/cart/gpls_woo_rfq_cart.php:1330
-#: includes/classes/cart/gpls_woo_rfq_cart.php:1347
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:758
+#: includes/classes/cart/gpls_woo_rfq_cart.php:1354
+#: includes/classes/cart/gpls_woo_rfq_cart.php:1371
+#: includes/classes/cart/gpls_woo_rfq_cart.php:1388
 msgid "Select options"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:761
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:778
 msgid "Show links to Quote Request Page"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:763
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:780
 msgid "Manage links to \"Request Quote Page\" - (normal checkout)"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:767
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:784
 msgid "Show Link To Quote Request Page At The Top of the Product Archives Page"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:774
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:791
 msgid "Show Link To Quote Request Page At The Bottom of the Product Archives Page"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:781
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:798
 msgid "Show Link To Quote Request Page in WooCommerce Cart Page"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:783
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:800
 msgid "Link at bottom of WooCommerce Cart Page"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:790
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:807
 msgid "Show Link To Quote Request Page in the Single Product Description"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:798
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:815
 msgid "Show Link To Quote Request Page in the Thank you page"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:818
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:835
 msgid "Default Request for Quote Page: Applicable In Normal Checkout Mode"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:820
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:837
 msgid ""
 "<p>In the Normal Checkout mode, a default page called <i>Quote Request</i> is "
 "created to view the quote list. This page\n"
@@ -618,9 +629,9 @@ msgid ""
 "                                           <p><b>Exclude this page from page "
 "caching. \n"
 "                                           You can read more <a href=\"https://"
-"neahplugins.com/how-to-make-the-np-quote-plugin-work-with-page-caching/\" target="
-"\"_blank\" >How to make the NP Quote Plugin work with page caching plugins</a> </"
-"b></p>\n"
+"neahplugins.com/how-to-make-the-np-quote-plugin-work-with-page-caching/\" "
+"target=\"_blank\" >How to make the NP Quote Plugin work with page caching "
+"plugins</a> </b></p>\n"
 "                                           </b> You can modify the <i>Quote "
 "Request</i> page by modifying the \"rfq-cart.php\"\n"
 "                                            template in \"plugins/woo-rfq-for-"
@@ -630,9 +641,9 @@ msgid ""
 "\"woo-rfq\" folder \n"
 "                                           under the WooCommerce directory in "
 "your child theme directory and modify it. \n"
-"                                           <b>You can read more <a href="
-"\"https://neahplugins.com/how-to-customize-the-quote-request-page/\" target="
-"\"_blank\" >\n"
+"                                           <b>You can read more <a "
+"href=\"https://neahplugins.com/how-to-customize-the-quote-request-page/\" "
+"target=\"_blank\" >\n"
 "                                           How to customize the quote request "
 "page</a></b>  <br /><br />\n"
 "                                           You can also use the short code "
@@ -641,48 +652,48 @@ msgid ""
 "                                             "
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:839
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:856
 msgid "Request for Quote Page URL"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:841
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:858
 msgid ""
 "Request for Quote Page URL.Please show the full URL. Use the same domain/"
 "subdomain name as your site.<br />"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:861
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:878
 msgid "Choose Session method"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:864
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:881
 msgid "Cookie"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:865
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:882
 msgid "PHP Sessions"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:867
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:884
 msgid ""
 "Some Hosting providers do not allow PHP sessions.<br />\n"
 "                                 If there is a problem with items showing in the "
 "quote request page,<br /> changing the session method could help."
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:874
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:891
 msgid "Cookie Name Starting Characters"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:876
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:893
 msgid "Some caching platforms use this to avoid caching cookies."
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:882
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:899
 msgid "Days to keep items in quote cart(greater than 0)"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:888
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:905
 msgid ""
 "Number of days to keep items in the quote cart.<br /> Should be greater than 0.  "
 "Default is 1 day(24 hours). <br />\n"
@@ -690,57 +701,57 @@ msgid ""
 "quote cart longer.<br /> Larger numbers take up more room in the database"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:908
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:925
 msgid "Add to Quote Button"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:915
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:932
 msgid "Choose the position of \"add to quote\" in the shop and archive"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:918
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:935
 msgid "At the bottom"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:919
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:936
 msgid "At the top"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:920
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:937
 msgid "Before the title"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:921
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:938
 msgid "After title"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:923
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:940
 msgid "Default position is at the bottom.\"."
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:932
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:949
 msgid "Choose the position of \"add to quote\" in the single product"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:935
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:952
 msgid "Before Add to Cart"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:936
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:953
 msgid "After Add to Cart"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:939
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:956
 msgid ""
 ". This only matters when using normal checkout with prices showing.\n"
 "                                <br />Default position is before add to cart.\"."
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:956
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:973
 msgid "Admin Page"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:958
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:975
 msgid ""
 "<span style=\"color:navy;font-size:small\">\n"
 "                                Favorites admin Page for searching and exporting "
@@ -749,9 +760,9 @@ msgid ""
 "woocommerce-quote-request-plus/\">Plus Version</a></span>.<p><b>Exclude this "
 "page from page caching. \n"
 "                                           You can read more <a href=\"https://"
-"neahplugins.com/how-to-make-the-np-quote-plugin-work-with-page-caching/\" target="
-"\"_blank\" >How to make the NP Quote Plugin work with page caching plugins</a> </"
-"b></p>\n"
+"neahplugins.com/how-to-make-the-np-quote-plugin-work-with-page-caching/\" "
+"target=\"_blank\" >How to make the NP Quote Plugin work with page caching "
+"plugins</a> </b></p>\n"
 "                                           </b> You can modify the <i>Quote "
 "Request</i> page by modifying the \"fav-cart.php\"\n"
 "                                            template in \"plugins/woo-rfq-for-"
@@ -763,102 +774,102 @@ msgid ""
 "your child theme directory and modify it. "
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:975
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:992
 msgid "Allow Customers to Save Favorites"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:977
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:994
 msgid ""
 "If enabled, customers can save favorites and submit later for purchase or quote "
 "request"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:983
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:1000
 msgid "Enable saving favorites"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:985
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:1002
 msgid "Enable feature"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:990
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:1007
 msgid "Enable saving favorites for visitors"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:992
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:1009
 msgid ""
 "Enable feature for visitors.<br/>\n"
 "                             Visitors favorites are saved on a temporary basis."
 "<br/> See \"Quote Request Page\" setting for number of days quotes are kept"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:999
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:1016
 msgid "Favorites Label"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:1001
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:1018
 msgid "The label to use for favorites in \"my account\" section"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:1007
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:1010
-#: woocommerce/woo-rfq/link-to-favs-page.php:8
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:1024
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:1027
+#: woocommerce/woo-rfq/link-to-favs-page.php:16
 msgid "View Favorites"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:1009
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:1026
 msgid "The label to use for link to favorites"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:1016
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:1019
-#: woocommerce/woo-rfq/add-to-favs-link.php:8
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:1033
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:1036
+#: woocommerce/woo-rfq/add-to-favs-link.php:15
 msgid "Add to Favorites"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:1018
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:1035
 msgid "The label to use for \"Add to Favorites\" "
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:1024
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:1041
 msgid "Request for Favorites Page URL"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:1026
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:1043
 msgid ""
 "Favorites Page URL.Please show the full URL. Use the same domain/subdomain name "
 "as your site.<br />"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:1040
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:1057
 msgid "Change \"reply to\" in admin email to customer email"
 msgstr ""
 
-#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:1042
+#: includes/classes/admin/settings/gpls_woo_rfq_settings.php:1059
 msgid ""
 "Change \"reply to\" to the customer billing email in emails sent to admin for "
 "convenience."
 msgstr ""
 
-#: includes/classes/cart/gpls_woo_rfq_cart.php:1167
-#: includes/classes/cart/gpls_woo_rfq_cart.php:1282
+#: includes/classes/cart/gpls_woo_rfq_cart.php:1209
+#: includes/classes/cart/gpls_woo_rfq_cart.php:1323
 msgid "In Quote List"
 msgstr ""
 
-#: includes/classes/cart/gpls_woo_rfq_cart.php:2538
+#: includes/classes/cart/gpls_woo_rfq_cart.php:2656
 msgid "Add to Quote"
 msgstr ""
 
-#: includes/classes/checkout/gpls_woo_rfq_checkout.php:136
+#: includes/classes/checkout/gpls_woo_rfq_checkout.php:140
 msgid "required"
 msgstr ""
 
-#: includes/classes/checkout/gpls_woo_rfq_checkout.php:154
+#: includes/classes/checkout/gpls_woo_rfq_checkout.php:158
 msgid "Update country"
 msgstr ""
 
-#: includes/classes/checkout/gpls_woo_rfq_checkout.php:317
-#: woo-rfq-includes/woo-rfq-functions.php:1872
+#: includes/classes/checkout/gpls_woo_rfq_checkout.php:321
+#: woo-rfq-includes/woo-rfq-functions.php:1960
 msgid "Submit Your Request For Quote"
 msgstr ""
 
@@ -1009,88 +1020,95 @@ msgstr ""
 msgid "Instructions that will be added to the thank you page and emails."
 msgstr ""
 
-#: includes/classes/gpls_woo_rfq_functions.php:207
+#: includes/classes/gpls_woo_rfq_functions.php:229
 msgid "View cart"
 msgstr ""
 
-#: includes/classes/gpls_woo_rfq_functions.php:845
+#: includes/classes/gpls_woo_rfq_functions.php:866
 msgid "You have items in your Request for Quote Cart"
 msgstr ""
 
-#: includes/classes/gpls_woo_rfq_functions.php:1326
-#: includes/classes/gpls_woo_rfq_functions.php:1360
-#: includes/classes/gpls_woo_rfq_functions.php:1699
-#: includes/classes/gpls_woo_rfq_functions.php:1735
+#: includes/classes/gpls_woo_rfq_functions.php:1496
+#: includes/classes/gpls_woo_rfq_functions.php:1530
+#: includes/classes/gpls_woo_rfq_functions.php:1872
+#: includes/classes/gpls_woo_rfq_functions.php:1908
 msgid "You RFQ cart is empty and was not submitted"
 msgstr ""
 
-#: includes/classes/gpls_woo_rfq_functions.php:1651
+#: includes/classes/gpls_woo_rfq_functions.php:1824
 msgid "Please enter first name, last name and a valid email"
 msgstr ""
 
-#: includes/classes/gpls_woo_rfq_functions.php:1663
+#: includes/classes/gpls_woo_rfq_functions.php:1836
 msgid "Invalid email address."
 msgstr ""
 
-#: includes/classes/gpls_woo_rfq_functions.php:1673
+#: includes/classes/gpls_woo_rfq_functions.php:1846
 msgid "Invalid phone number."
 msgstr ""
 
-#: includes/classes/gpls_woo_rfq_functions.php:1979
+#: includes/classes/gpls_woo_rfq_functions.php:2157
 msgid "You RFQ has been successfully submitted!"
 msgstr ""
 
-#: includes/classes/gpls_woo_rfq_functions.php:3740
+#: includes/classes/gpls_woo_rfq_functions.php:3921
 msgid "RFQ: enable RFQ"
 msgstr ""
 
-#: includes/classes/gpls_woo_rfq_functions.php:3741
+#: includes/classes/gpls_woo_rfq_functions.php:3922
 msgid "RFQ: Undo enable RFQ"
 msgstr ""
 
-#: woo-rfq-includes/woo-rfq-functions.php:986
+#: woo-rfq-includes/woo-rfq-functions.php:916
 msgid "Available in Premium Version:"
 msgstr ""
 
-#: woo-rfq-includes/woo-rfq-functions.php:1024
+#: woo-rfq-includes/woo-rfq-functions.php:954
 msgid "Use google recaptcha for quote request:"
 msgstr ""
 
-#: woo-rfq-includes/woo-rfq-functions.php:1054
+#: woo-rfq-includes/woo-rfq-functions.php:984
 msgid "Get Quote Request Plus!"
 msgstr ""
 
-#: woo-rfq-includes/woo-rfq-functions.php:1060
+#: woo-rfq-includes/woo-rfq-functions.php:990
 msgid "Get Premium!"
 msgstr ""
 
-#: woo-rfq-includes/woo-rfq-functions.php:1077
+#: woo-rfq-includes/woo-rfq-functions.php:1007
 msgid "Other Quote Request Plugins:"
 msgstr ""
 
-#: woo-rfq-includes/woo-rfq-functions.php:1082
+#: woo-rfq-includes/woo-rfq-functions.php:1012
 msgid "PDF Plugin for Quote Request:"
 msgstr ""
 
-#: woo-rfq-includes/woo-rfq-functions.php:1082
+#: woo-rfq-includes/woo-rfq-functions.php:1012
 msgid "Send PDF attachments of the quote email to the customer."
 msgstr ""
 
-#: woo-rfq-includes/woo-rfq-functions.php:1094
+#: woo-rfq-includes/woo-rfq-functions.php:1024
 msgid "File Upload Plugin for Quote Request:"
 msgstr ""
 
-#: woo-rfq-includes/woo-rfq-functions.php:1094
+#: woo-rfq-includes/woo-rfq-functions.php:1024
 msgid "Allow customers to upload files along with their quote request."
 msgstr ""
 
-#: woo-rfq-includes/woo-rfq-functions.php:1217
-#: woo-rfq-includes/woo-rfq-functions.php:1234
-#: woo-rfq-includes/woo-rfq-functions.php:1262
+#: woo-rfq-includes/woo-rfq-functions.php:1121
+msgid ""
+"Your settings for the quote request plugin has changed. \n"
+"                        If you use a cache and can’t see the changes, try "
+"clearing or refreshing it.<br/> This is not required otherwise.."
+msgstr ""
+
+#: woo-rfq-includes/woo-rfq-functions.php:1278
+#: woo-rfq-includes/woo-rfq-functions.php:1295
+#: woo-rfq-includes/woo-rfq-functions.php:1323
 msgid "No payment"
 msgstr ""
 
-#: woo-rfq-includes/woo-rfq-functions.php:1883
+#: woo-rfq-includes/woo-rfq-functions.php:1971
 #: woocommerce/cart/proceed-to-checkout-button.php:56
 msgid "Proceed To Submit Your RFQ"
 msgstr ""
@@ -1103,154 +1121,154 @@ msgstr ""
 msgid "Proceed to checkout"
 msgstr ""
 
-#: woocommerce/emails/admin-new-rfq.php:27
-#: woocommerce/emails/plain/admin-new-rfq.php:27
+#: woocommerce/emails/admin-new-rfq.php:39
+#: woocommerce/emails/plain/admin-new-rfq.php:39
 #, php-format
 msgid ""
 "You have received an request for a quote from %s. The request is as follows:"
 msgstr ""
 
-#: woocommerce/emails/admin-new-rfq.php:34 woocommerce/emails/customer-note.php:64
-#: woocommerce/emails/customer-rfq.php:45
-#: woocommerce/emails/plain/admin-new-rfq.php:34
-#: woocommerce/emails/plain/customer-note.php:64
-#: woocommerce/emails/plain/customer-rfq.php:45
+#: woocommerce/emails/admin-new-rfq.php:47 woocommerce/emails/customer-note.php:80
+#: woocommerce/emails/customer-rfq.php:53
+#: woocommerce/emails/plain/admin-new-rfq.php:47
+#: woocommerce/emails/plain/customer-note.php:80
+#: woocommerce/emails/plain/customer-rfq.php:53
 #, php-format
 msgid "Order #%s"
 msgstr ""
 
-#: woocommerce/emails/admin-new-rfq.php:43 woocommerce/emails/customer-note.php:71
-#: woocommerce/emails/customer-rfq.php:51
-#: woocommerce/emails/plain/admin-new-rfq.php:43
-#: woocommerce/emails/plain/customer-note.php:71
-#: woocommerce/emails/plain/customer-rfq.php:51
-#: woocommerce/woo-rfq/fav-cart.php:116 woocommerce/woo-rfq/fav-cart.php:187
-#: woocommerce/woo-rfq/rfq-cart.php:91 woocommerce/woo-rfq/rfq-cart.php:153
+#: woocommerce/emails/admin-new-rfq.php:56 woocommerce/emails/customer-note.php:87
+#: woocommerce/emails/customer-rfq.php:59
+#: woocommerce/emails/plain/admin-new-rfq.php:56
+#: woocommerce/emails/plain/customer-note.php:87
+#: woocommerce/emails/plain/customer-rfq.php:59
+#: woocommerce/woo-rfq/fav-cart.php:127 woocommerce/woo-rfq/fav-cart.php:198
+#: woocommerce/woo-rfq/rfq-cart.php:100 woocommerce/woo-rfq/rfq-cart.php:162
 msgid "Product"
 msgstr ""
 
-#: woocommerce/emails/admin-new-rfq.php:45 woocommerce/emails/customer-note.php:73
-#: woocommerce/emails/customer-rfq.php:52
-#: woocommerce/emails/plain/admin-new-rfq.php:45
-#: woocommerce/emails/plain/customer-note.php:73
-#: woocommerce/emails/plain/customer-rfq.php:52 woocommerce/woo-rfq/rfq-cart.php:92
-#: woocommerce/woo-rfq/rfq-cart.php:178
+#: woocommerce/emails/admin-new-rfq.php:58 woocommerce/emails/customer-note.php:89
+#: woocommerce/emails/customer-rfq.php:60
+#: woocommerce/emails/plain/admin-new-rfq.php:58
+#: woocommerce/emails/plain/customer-note.php:89
+#: woocommerce/emails/plain/customer-rfq.php:60
+#: woocommerce/woo-rfq/rfq-cart.php:101 woocommerce/woo-rfq/rfq-cart.php:196
 msgid "Quantity"
 msgstr ""
 
-#: woocommerce/emails/admin-new-rfq.php:47 woocommerce/emails/customer-note.php:76
-#: woocommerce/emails/customer-rfq.php:55
-#: woocommerce/emails/plain/admin-new-rfq.php:47
-#: woocommerce/emails/plain/customer-note.php:76
-#: woocommerce/emails/plain/customer-rfq.php:55
-#: woocommerce/woo-rfq/fav-cart.php:117 woocommerce/woo-rfq/fav-cart.php:212
+#: woocommerce/emails/admin-new-rfq.php:60 woocommerce/emails/customer-note.php:92
+#: woocommerce/emails/customer-rfq.php:63
+#: woocommerce/emails/plain/admin-new-rfq.php:60
+#: woocommerce/emails/plain/customer-note.php:92
+#: woocommerce/emails/plain/customer-rfq.php:63
+#: woocommerce/woo-rfq/fav-cart.php:128 woocommerce/woo-rfq/fav-cart.php:234
 msgid "Price"
 msgstr ""
 
-#: woocommerce/emails/customer-note.php:39
-#: woocommerce/emails/plain/customer-note.php:39
+#: woocommerce/emails/customer-note.php:47
+#: woocommerce/emails/plain/customer-note.php:47
 msgid "Hello, a note has just been added to your order:"
 msgstr ""
 
-#: woocommerce/emails/customer-note.php:56
-#: woocommerce/emails/plain/customer-note.php:56
+#: woocommerce/emails/customer-note.php:72
+#: woocommerce/emails/plain/customer-note.php:72
 #, php-format
 msgid "You can respond by clicking %s"
 msgstr ""
 
-#: woocommerce/emails/customer-note.php:57
-#: woocommerce/emails/plain/customer-note.php:57
+#: woocommerce/emails/customer-note.php:73
+#: woocommerce/emails/plain/customer-note.php:73
 msgid "here"
 msgstr ""
 
-#: woocommerce/emails/customer-note.php:63
-#: woocommerce/emails/plain/customer-note.php:63
+#: woocommerce/emails/customer-note.php:79
+#: woocommerce/emails/plain/customer-note.php:79
 msgid "For your reference, your order details are shown below."
 msgstr ""
 
-#: woocommerce/emails/customer-rfq.php:40
-#: woocommerce/emails/plain/customer-rfq.php:40
+#: woocommerce/emails/customer-rfq.php:48
+#: woocommerce/emails/plain/customer-rfq.php:48
 msgid ""
 "Your request has been received and is now being reviewed. Your request details "
 "are shown below for your reference:"
 msgstr ""
 
-#: woocommerce/emails/email-order-items.php:50
-#: woocommerce/emails/plain/email-order-items.php:50
-#: woocommerce/emails/plain/rfqtk-email-order-items.php:50
-#: woocommerce/emails/rfqtk-email-order-items.php:50
+#: woocommerce/emails/email-order-items.php:51
+#: woocommerce/emails/plain/email-order-items.php:51
+#: woocommerce/emails/plain/rfqtk-email-order-items.php:52
+#: woocommerce/emails/rfqtk-email-order-items.php:52
 msgid "Product image"
 msgstr ""
 
-#: woocommerce/emails/plain/subscription-info.php:22
-#: woocommerce/emails/subscription-info.php:22
+#: woocommerce/emails/plain/subscription-info.php:23
+#: woocommerce/emails/subscription-info.php:23
 msgid "Subscription information"
-msgstr ""
-
-#: woocommerce/emails/plain/subscription-info.php:26
-#: woocommerce/emails/subscription-info.php:26
-msgctxt "subscription ID table heading"
-msgid "ID"
 msgstr ""
 
 #: woocommerce/emails/plain/subscription-info.php:27
 #: woocommerce/emails/subscription-info.php:27
-msgctxt "table heading"
-msgid "Start date"
+msgctxt "subscription ID table heading"
+msgid "ID"
 msgstr ""
 
 #: woocommerce/emails/plain/subscription-info.php:28
 #: woocommerce/emails/subscription-info.php:28
 msgctxt "table heading"
+msgid "Start date"
+msgstr ""
+
+#: woocommerce/emails/plain/subscription-info.php:29
+#: woocommerce/emails/subscription-info.php:29
+msgctxt "table heading"
 msgid "End date"
 msgstr ""
 
-#: woocommerce/emails/plain/subscription-info.php:30
-#: woocommerce/emails/subscription-info.php:30
+#: woocommerce/emails/plain/subscription-info.php:31
+#: woocommerce/emails/subscription-info.php:31
 msgctxt "table heading"
 msgid "Recurring total"
 msgstr ""
 
-#: woocommerce/emails/plain/subscription-info.php:40
-#: woocommerce/emails/subscription-info.php:40
+#: woocommerce/emails/plain/subscription-info.php:41
+#: woocommerce/emails/subscription-info.php:41
 msgctxt "Used as end date for an indefinite subscription"
 msgid "When cancelled"
 msgstr ""
 
-#: woocommerce/emails/plain/subscription-info.php:46
-#: woocommerce/emails/subscription-info.php:46
+#: woocommerce/emails/plain/subscription-info.php:47
+#: woocommerce/emails/subscription-info.php:47
 #, php-format
 msgid "Next payment: %s"
 msgstr ""
 
-#: woocommerce/woo-rfq/account_password.php:8
+#: woocommerce/woo-rfq/account_password.php:16
 msgid ""
 "Hint: The password should be at least twelve characters long. To make it "
 "stronger, use upper and lower case letters, numbers, and symbols like ! \" ? $ % "
 "^ & )."
 msgstr ""
 
-#: woocommerce/woo-rfq/account_password.php:9
+#: woocommerce/woo-rfq/account_password.php:17
 msgid "Please choose a password"
 msgstr ""
 
-#: woocommerce/woo-rfq/account_password.php:13
+#: woocommerce/woo-rfq/account_password.php:21
 msgid "Create Password"
 msgstr ""
 
-#: woocommerce/woo-rfq/account_password.php:16
+#: woocommerce/woo-rfq/account_password.php:24
 msgid "Create Password?"
 msgstr ""
 
-#: woocommerce/woo-rfq/fav-cart.php:118
+#: woocommerce/woo-rfq/fav-cart.php:129
 msgid "Date"
 msgstr ""
 
-#: woocommerce/woo-rfq/fav-cart.php:163 woocommerce/woo-rfq/rfq-cart.php:129
+#: woocommerce/woo-rfq/fav-cart.php:174 woocommerce/woo-rfq/rfq-cart.php:138
 msgid "Remove this item"
 msgstr ""
 
-#: woocommerce/woo-rfq/fav-cart.php:205 woocommerce/woo-rfq/rfq-cart.php:171
+#: woocommerce/woo-rfq/fav-cart.php:227 woocommerce/woo-rfq/rfq-cart.php:189
 msgid "Available on backorder"
 msgstr ""
 
@@ -1258,78 +1276,62 @@ msgstr ""
 msgid "Your Favorites List is Currently Empty."
 msgstr ""
 
-#: woocommerce/woo-rfq/rfq-cart.php:305 woocommerce/woo-rfq/rfq-cart.php:312
+#: woocommerce/woo-rfq/rfq-cart.php:349 woocommerce/woo-rfq/rfq-cart.php:356
 msgid "First Name"
 msgstr ""
 
-#: woocommerce/woo-rfq/rfq-cart.php:316 woocommerce/woo-rfq/rfq-cart.php:323
+#: woocommerce/woo-rfq/rfq-cart.php:360 woocommerce/woo-rfq/rfq-cart.php:367
 msgid "Last Name"
 msgstr ""
 
-#: woocommerce/woo-rfq/rfq-cart.php:328 woocommerce/woo-rfq/rfq-cart.php:335
+#: woocommerce/woo-rfq/rfq-cart.php:372 woocommerce/woo-rfq/rfq-cart.php:379
 msgid "Email"
 msgstr ""
 
-#: woocommerce/woo-rfq/rfq-cart.php:342 woocommerce/woo-rfq/rfq-cart.php:347
+#: woocommerce/woo-rfq/rfq-cart.php:386 woocommerce/woo-rfq/rfq-cart.php:391
 msgid "Phone"
 msgstr ""
 
-#: woocommerce/woo-rfq/rfq-cart.php:358 woocommerce/woo-rfq/rfq-cart.php:365
+#: woocommerce/woo-rfq/rfq-cart.php:402 woocommerce/woo-rfq/rfq-cart.php:409
 msgid "Company"
 msgstr ""
 
-#: woocommerce/woo-rfq/rfq-cart.php:376 woocommerce/woo-rfq/rfq-cart.php:382
+#: woocommerce/woo-rfq/rfq-cart.php:420 woocommerce/woo-rfq/rfq-cart.php:426
 msgid "Country"
 msgstr ""
 
-#: woocommerce/woo-rfq/rfq-cart.php:390
+#: woocommerce/woo-rfq/rfq-cart.php:434
 msgid "Required"
 msgstr ""
 
-#: woocommerce/woo-rfq/rfq-cart.php:416 woocommerce/woo-rfq/rfq-cart.php:425
+#: woocommerce/woo-rfq/rfq-cart.php:460 woocommerce/woo-rfq/rfq-cart.php:469
 msgid "State"
 msgstr ""
 
-#: woocommerce/woo-rfq/rfq-cart.php:489
+#: woocommerce/woo-rfq/rfq-cart.php:533
 msgid "State/County"
 msgstr ""
 
-#: woocommerce/woo-rfq/rfq-cart.php:501 woocommerce/woo-rfq/rfq-cart.php:506
+#: woocommerce/woo-rfq/rfq-cart.php:545 woocommerce/woo-rfq/rfq-cart.php:550
 msgid "Address"
 msgstr ""
 
-#: woocommerce/woo-rfq/rfq-cart.php:518
+#: woocommerce/woo-rfq/rfq-cart.php:562
 msgid "Address 2"
 msgstr ""
 
-#: woocommerce/woo-rfq/rfq-cart.php:537 woocommerce/woo-rfq/rfq-cart.php:545
+#: woocommerce/woo-rfq/rfq-cart.php:581 woocommerce/woo-rfq/rfq-cart.php:589
 msgid "City"
 msgstr ""
 
-#: woocommerce/woo-rfq/rfq-cart.php:556 woocommerce/woo-rfq/rfq-cart.php:561
+#: woocommerce/woo-rfq/rfq-cart.php:600 woocommerce/woo-rfq/rfq-cart.php:605
 msgid "Zip"
 msgstr ""
 
-#: woocommerce/woo-rfq/rfq-cart.php:588
+#: woocommerce/woo-rfq/rfq-cart.php:632
 msgid "Customer Note"
 msgstr ""
 
-#: woocommerce/woo-rfq/rfq-cart.php:594
+#: woocommerce/woo-rfq/rfq-cart.php:638
 msgid "Your message to us"
-msgstr ""
-
-#. Description of the plugin/theme
-msgid ""
-"NP Quote Request for WooCommerce enables your customers to easily submit a quote "
-"request to your WooCommerce store. It is very flexible and can be used in a "
-"variety of store settings. NP Quote Request for WooCommerce enables you to "
-"generate leads and engage with your customers!"
-msgstr ""
-
-#. Author of the plugin/theme
-msgid "Neah Plugins"
-msgstr ""
-
-#. Author URI of the plugin/theme
-msgid "https://www.neahplugins.com/"
 msgstr ""

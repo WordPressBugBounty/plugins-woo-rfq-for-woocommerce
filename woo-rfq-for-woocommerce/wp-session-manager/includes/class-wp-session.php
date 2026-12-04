@@ -91,41 +91,67 @@ final class RFQTK_WP_Session extends RFQTK_Recursive_ArrayAccess
         // error_reporting(0);
 //change list
 
-        if (isset($_COOKIE[RFQTK_WP_SESSION_COOKIE])) {
+        // RFQ-SEC-01 Session cookies accept client-controlled identity and expiration.
+        // The old reader trusted the cookie's session ID and timestamps before accessing server-side data.
+        // if (isset($_COOKIE[RFQTK_WP_SESSION_COOKIE])) {
+        //
+        // //  WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+        // $cookie = sanitize_text_field(wp_unslash($_COOKIE[RFQTK_WP_SESSION_COOKIE]));
+        // $cookie_crumbs = explode('||', $cookie);
+        //
+        //
+        // if ($this->is_valid_md5($cookie_crumbs[0])) {
+        //
+        // $this->session_id = $cookie_crumbs[0];
+        // // echo $this->session_id;
+        //
+        // } else {
+        //
+        // $this->regenerate_id(true);
+        // }
+        //
+        //
+        // $this->expires = absint($cookie_crumbs[1]);
+        // $this->exp_variant = absint($cookie_crumbs[2]);
+        //
+        //
+        // // Update the session expiration if we're past the variant time
+        // if (time() > $this->exp_variant) {
+        //
+        // $this->set_expiration();
+        //
+        // $this->np_update_expiration("_rfqtk_wp_session_{$this->session_id}");
+        //
+        // }
+        // } else {
+        //
+        // $this->session_id = RFQTK_WP_Session_Utils::generate_id();
+        // $this->set_cookie();
+        // $this->set_expiration();
+        // }
+        // Suggested fix - Verify a server signature and reject expired or malformed cookies before lookup.
+        $cookie = $_COOKIE[RFQTK_WP_SESSION_COOKIE] ?? '';
+        $parts = is_string($cookie) ? explode('||', wp_unslash($cookie)) : array();
+        if (count($parts) === 4
+            && $this->is_valid_md5($parts[0])
+            && ctype_digit($parts[1])
+            && ctype_digit($parts[2])
+            && (int) $parts[1] > time()
+            && hash_equals(hash_hmac('sha256', implode('||', array_slice($parts, 0, 3)), wp_salt('auth')), $parts[3])) {
+            $this->session_id = $parts[0];
+            $this->expires = (int) $parts[1];
+            $this->exp_variant = (int) $parts[2];
 
-            //  WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-            $cookie = sanitize_text_field(wp_unslash($_COOKIE[RFQTK_WP_SESSION_COOKIE]));
-            $cookie_crumbs = explode('||', $cookie);
-
-
-            if ($this->is_valid_md5($cookie_crumbs[0])) {
-
-                $this->session_id = $cookie_crumbs[0];
-                // echo $this->session_id;
-
-            } else {
-
-                $this->regenerate_id(true);
-            }
-
-            $this->expires = absint($cookie_crumbs[1]);
-            $this->exp_variant = absint($cookie_crumbs[2]);
-
-            // Update the session expiration if we're past the variant time
             if (time() > $this->exp_variant) {
-
                 $this->set_expiration();
-
                 $this->np_update_expiration("_rfqtk_wp_session_{$this->session_id}");
-
+                $this->set_cookie();
             }
         } else {
-
             $this->session_id = RFQTK_WP_Session_Utils::generate_id();
-            $this->set_cookie();
             $this->set_expiration();
+            $this->set_cookie();
         }
-
 
         $this->read_data();
     }
@@ -164,7 +190,18 @@ final class RFQTK_WP_Session extends RFQTK_Recursive_ArrayAccess
             if(!$this->expires) {
                 $this->set_expiration();
             }
-            setcookie(RFQTK_WP_SESSION_COOKIE, $this->session_id . '||' . $this->expires . '||' . $this->exp_variant, $this->expires, COOKIEPATH, COOKIE_DOMAIN, $secure, $httponly);
+            // The cookie includes the signature checked by the session constructor.
+            // setcookie(RFQTK_WP_SESSION_COOKIE, $this->session_id . '||' . $this->expires . '||' . $this->exp_variant, $this->expires, COOKIEPATH, COOKIE_DOMAIN, $secure, $httponly);
+            $payload = $this->session_id . '||' . $this->expires . '||' . $this->exp_variant;
+            $signature = hash_hmac('sha256', $payload, wp_salt('auth'));
+            setcookie(RFQTK_WP_SESSION_COOKIE, $payload . '||' . $signature, array(
+                'expires' => $this->expires,
+                'path' => COOKIEPATH,
+                'domain' => COOKIE_DOMAIN,
+                'secure' => $secure,
+                'httponly' => $httponly,
+                'samesite' => 'Lax',
+            ));
 
         }
     }
@@ -319,19 +356,31 @@ final class RFQTK_WP_Session extends RFQTK_Recursive_ArrayAccess
 
         //$serialized_value = maybe_serialize( $value );
         $serialized_value = maybe_serialize($value);
-        $serialized_container = maybe_serialize($this->container);
+        // RFQ-SQL-13 New RFQ rows use a serialized session as their type marker.
+        // The first insert stores the data again in misc_value. A later write sets the
+        // RFQ marker, so rows written only once can escape marker-based cleanup.
+        // $serialized_container = maybe_serialize($this->container);
+        // $result = $wpdb->query($wpdb->prepare("
+        // INSERT INTO {$wpdb->base_prefix}npxyz2021_sessions
+        //  (`option_name`, `option_value`,`expiration`,`misc_value`)
+        //  VALUES (%s, %s,%s,%s) ON DUPLICATE KEY UPDATE `option_name` = VALUES(`option_name`),
+        //   `option_value` = VALUES(`option_value`),
+        //   `expiration` = VALUES(`expiration`),`misc_value` = 'rfq_session' ", $option, $serialized_value, $this->expires, $serialized_container));//db call ok; no-cache ok
 
-        //$result = $wpdb->query($wpdb->prepare("INSERT INTO {$wpdb->base_prefix}npxyz2021_sessions (`option_name`, `option_value`,`expiration`,`misc_value`) VALUES (%s, %s,%s,%s)" , $option, $serialized_value, $this->expires, $serialized_container));
-        //db call ok; no-cache ok
-        //   WordPress.DB.DirectDatabaseQuery
-        //custom table no wrappers or caching avaialable or needed
+        // Suggested fix. Store the same RFQ type marker on insert and update.
         // phpcs:disable WordPress.DB.DirectDatabaseQuery
-        $result = $wpdb->query($wpdb->prepare("
-        INSERT INTO {$wpdb->base_prefix}npxyz2021_sessions
-         (`option_name`, `option_value`,`expiration`,`misc_value`) 
-         VALUES (%s, %s,%s,%s) ON DUPLICATE KEY UPDATE `option_name` = VALUES(`option_name`),
-          `option_value` = VALUES(`option_value`),
-          `expiration` = VALUES(`expiration`),`misc_value` = 'rfq_session' ", $option, $serialized_value, $this->expires, $serialized_container));//db call ok; no-cache ok
+        $result = $wpdb->query($wpdb->prepare(
+            "INSERT INTO {$wpdb->base_prefix}npxyz2021_sessions
+             (option_name, option_value, expiration, misc_value)
+             VALUES (%s, %s, %d, %s)
+             ON DUPLICATE KEY UPDATE option_name = VALUES(option_name),
+             option_value = VALUES(option_value), expiration = VALUES(expiration),
+             misc_value = VALUES(misc_value)",
+            $option,
+            $serialized_value,
+            $this->expires,
+            'rfq_session'
+        ));
 // phpcs:enable  WordPress.DB.DirectDatabaseQuery
 
 
@@ -380,9 +429,9 @@ final class RFQTK_WP_Session extends RFQTK_Recursive_ArrayAccess
         //   WordPress.DB.DirectDatabaseQuery
         //custom table no wrappers or caching avaialable or needed
         // phpcs:disable WordPress.DB.DirectDatabaseQuery
-        $session_value = $wpdb->get_var($wpdb->prepare("SELECT option_value
-        FROM {$wpdb->base_prefix}npxyz2021_sessions 
-        WHERE option_name = %s  LIMIT %d",$option,1)); //db call ok
+        // $session_value = $wpdb->get_var($wpdb->prepare("SELECT option_value
+        // FROM {$wpdb->base_prefix}npxyz2021_sessions
+        // WHERE option_name = %s  LIMIT %d",$option,1)); //db call ok
 
 
        // $session_value = ($wpdb->get_var("SELECT option_value FROM {$wpdb->base_prefix}npxyz2021_sessions WHERE option_name = '{$option}' LIMIT 1"));
@@ -391,9 +440,19 @@ final class RFQTK_WP_Session extends RFQTK_Recursive_ArrayAccess
         //custom table no wrappers or caching avaialable or needed
         //db call ok; no-cache ok
         //   WordPress.DB.DirectDatabaseQuery
-        $session_value = $wpdb->get_var($wpdb->prepare("SELECT option_value
-        FROM {$wpdb->base_prefix}npxyz2021_sessions 
-        WHERE option_name = %s  LIMIT %d",$option,1)); //db call ok
+        // RFQ-SQL-06 Session read repeats the same query.
+        // The method executes an identical SELECT twice and discards the first result. This
+        // doubles the database work and lets a concurrent write change the returned value
+        // between reads.
+        // Original code:
+        // $session_value = $wpdb->get_var($wpdb->prepare("SELECT option_value
+        // FROM {$wpdb->base_prefix}npxyz2021_sessions
+        // WHERE option_name = %s  LIMIT %d",$option,1)); //db call ok
+        $session_value = $wpdb->get_var($wpdb->prepare(
+            "SELECT option_value FROM {$wpdb->base_prefix}npxyz2021_sessions
+             WHERE option_name = %s LIMIT 1",
+            $option
+        ));
 // phpcs:enable  WordPress.DB.DirectDatabaseQuery
 
         if (!empty($session_value)) {

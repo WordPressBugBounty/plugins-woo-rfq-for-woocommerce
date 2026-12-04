@@ -457,7 +457,23 @@ if (!class_exists('gpls_woo_rfq_CART')) {
                             $url_new = get_option('rfq_cart_sc_section_show_link_to_rfq_page', '');
 
                             ?>
-                            window.location.replace('<?php echo wp_kses_post($url_new) ?>');
+                            <?php /* RFQ-XSS-03 Quote redirect in inline JavaScript.
+                             * The saved quote URL enters a quoted JavaScript argument. HTML filtering leaves the
+                             * JavaScript string and navigation scheme unprotected.
+                             *
+                             * Original code:
+                             * window.location.replace('<?php echo wp_kses_post($url_new) ?>');
+                             */ ?>
+                            window.location.replace(<?php
+                                    $redirect_url = esc_url_raw($url_new, array('http', 'https'));
+                                    if ($redirect_url === '') {
+                                        $redirect_url = home_url('/quote-request/');
+                                    }
+                                    echo wp_json_encode(
+                                            $redirect_url,
+                                            JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT
+                                    );
+                                    ?>);
                             return;
                             <?php
                             }
@@ -616,7 +632,28 @@ if (!class_exists('gpls_woo_rfq_CART')) {
                                     var note_id = "#note_" + jQuery(form).data('rfq-product-id');
 
 
-                                    jQuery(note_id).html(<?php echo '"' . $result . '"'; ?>);
+                                    jQuery(note_id).html(<?php /*
+                                     * Stored-XSS review - Stored XSS risk. The buffered link template contains a
+                                     * saved label and URL. Direct interpolation places them inside an inline
+                                     * JavaScript string without JavaScript encoding.
+                                     */ /* RFQ-XSS-04 Quote link inserted after AJAX.
+                                      * The buffered quote link is embedded in a JavaScript string, then passed to jQuery
+                                      * .html(). Stored or filtered markup must be safe for both parsers.
+                                      *
+                                      * Original code:
+                                      * echo '"' . $result . '"';
+                                      */
+                                            echo wp_json_encode(
+                                                    wp_kses($result, array(
+                                                            'div' => array('class' => true, 'style' => true),
+                                                            'a' => array('class' => true, 'href' => true),
+                                                    ), array('http', 'https')),
+                                                    JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT
+                                            ); /*
+                                     * Suggested fix - Escape the link URL and label in the template, then emit the
+                                     * buffered HTML as a wp_json_encode() string with JSON_HEX_TAG and no surrounding
+                                     * quotes.
+                                     */ ?>);
 
                                     jQuery(image_div).hide();
                                     jQuery(rfq_button_id).addClass('gpls_hidden');
@@ -759,7 +796,39 @@ if (!class_exists('gpls_woo_rfq_CART')) {
                                     var note_id = "#notefav_" + product_id;
 //alert(note_id);
                                     jQuery(fav_link).hide();
-                                    jQuery(note_id).html(<?php echo '"' . $result . '"'; ?>);
+                                    jQuery(note_id).html(<?php /*
+                                     * Stored-XSS review - Stored XSS risk. The buffered link template contains a
+                                     * saved label and URL. Direct interpolation places them inside an inline
+                                     * JavaScript string without JavaScript encoding.
+                                     */ /* RFQ-XSS-05 Favorites link inserted after AJAX.
+                                      * The buffered favorites link is embedded in a JavaScript string, then passed to
+                                      * jQuery .html(). Stored or filtered markup must be safe for both parsers.
+                                      *
+                                      * Original code:
+                                      * echo '"' . $result . '"';
+                                      */
+                                            echo wp_json_encode(
+                                                    wp_kses($result, array(
+                                                            'div' => array('class' => true, 'style' => true),
+                                                            'a' => array('class' => true, 'href' => true),
+                                                    ), array('http', 'https')),
+                                                    JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT
+                                            ); /*
+                                     * Suggested fix - Escape the link URL and label in the template, then emit the
+                                     * buffered HTML as a wp_json_encode() string with JSON_HEX_TAG and no surrounding
+                                     * quotes.
+                                     *
+                                     * Complete replacement for the inline JavaScript argument:
+                                     * $result = wp_kses($result, array(
+                                     *     'div' => array('class' => true),
+                                     *     'a' => array('class' => true, 'href' => true),
+                                     * ));
+                                     * echo wp_json_encode(
+                                     *     $result,
+                                     *     JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT
+                                     * );
+                                     * Emit the JSON literal directly; do not add quote characters around it.
+                                     */ ?>);
 
                                     jQuery(image_div).hide();
 
@@ -1375,6 +1444,25 @@ if (!class_exists('gpls_woo_rfq_CART')) {
 
                     $gpls_woo_rfq_file_add_to_quote_styles = apply_filters('gpls_woo_rfq_add_to_quote_styles', $gpls_woo_rfq_file_add_to_quote_styles);
 
+                    $rfq_cart_sc_section_rfq_page_update_cart_button_color = get_option('rfq_cart_sc_section_rfq_page_add_to_quote_button_color', '');
+                    $rfq_cart_sc_section_rfq_page_submit_quote_button_background = get_option('rfq_cart_sc_section_rfq_page_add_to_quote_button_background', '');
+
+                    $rfq_cart_sc_section_rfq_page_update_cart_mouse_over_background = get_option('rfq_cart_sc_section_rfq_page_add_to_quote_button_mouse_over_background', '');
+                    $rfq_cart_sc_section_rfq_page_update_cart_mouse_over_color = get_option('rfq_cart_sc_section_rfq_page_add_to_quote_button_mouse_over_color', '');
+
+
+                    $css1 = ".gpls_rfq_css{
+    color:" . $rfq_cart_sc_section_rfq_page_update_cart_button_color . " !important;
+    background-color:" . $rfq_cart_sc_section_rfq_page_submit_quote_button_background . " !important;
+
+}
+.gpls_rfq_css:hover{
+     color:" . $rfq_cart_sc_section_rfq_page_update_cart_mouse_over_color . " !important;
+    background-color:" . $rfq_cart_sc_section_rfq_page_update_cart_mouse_over_background . " !important;
+
+}";
+
+
                     ob_start();
                     wc_get_template('woo-rfq/add-to-quote.php',
                             array('rfq_id' => $rfq_id,
@@ -1573,7 +1661,7 @@ if (!class_exists('gpls_woo_rfq_CART')) {
                                 &&
                                 (get_option('settings_gpls_woo_rfq_hide_visitor_prices', 'no') == "yes"
                                         ||
-                                 get_option('settings_gpls_woo_rfq_hide_visitor_add_to_quote', 'no') == "yes"
+                                        get_option('settings_gpls_woo_rfq_hide_visitor_add_to_quote', 'no') == "yes"
                                 )
 
                         ) {
@@ -1588,7 +1676,7 @@ if (!class_exists('gpls_woo_rfq_CART')) {
                             $result_add_to_fav = ob_get_clean();
                         }
 
-                        echo '<div>' . $result_add_to_fav . '</div>';
+                        echo '<div>' . wp_kses($result_add_to_fav) . '</div>';
                         return;
                     } else {
                         return;
@@ -2282,7 +2370,19 @@ jQuery('.single_add_to_cart_button,.storefront-sticky-add-to-cart__content-butto
                         $sku = $product->get_sku();
 
                         $url = esc_url($product->get_permalink());
-                        $link = '<a  href="' . $url . '" data-product_id="' . $id . '" data-product_sku="' . $sku . '" class="button product_type_simple ajax_add_to_cart">' . $request_quote . '</a>';
+                        // RFQ-XSS-18 Read More link in normal checkout.
+                        // The stored product SKU is concatenated into the data-product-sku attribute. The
+                        // saved Read More wording also enters the HTML body of the link. An imported SKU or
+                        // label can break these output contexts.
+                        // Original code:
+                        // $link = '<a  href="' . $url . '" data-product_id="' . $id . '" data-product_sku="' . $sku . '" class="button product_type_simple ajax_add_to_cart">' . $request_quote . '</a>';
+                        $link = sprintf(
+                                '<a href="%s" data-product_id="%d" data-product_sku="%s" class="button product_type_simple ajax_add_to_cart">%s</a>',
+                                $url,
+                                absint($id),
+                                esc_attr($sku),
+                                esc_html($request_quote)
+                        );
 
                         return $this->gpls_woo_rfq_add_to_cart_link($link, $product);
 
@@ -2334,7 +2434,19 @@ jQuery('.single_add_to_cart_button,.storefront-sticky-add-to-cart__content-butto
                         $sku = $product->get_sku();
                         //$url=esc_url($product->add_to_cart_url());
                         $url = esc_url($product->get_permalink());
-                        $link = '<a  href="' . $url . '" data-product_id="' . $id . '" data-product_sku="' . $sku . '" class="button product_type_simple ajax_add_to_cart">' . $request_quote . '</a>';
+                        // RFQ-XSS-19 Read More link in quote-only checkout.
+                        // The stored product SKU is concatenated into the data-product-sku attribute. The
+                        // saved Read More wording also enters the HTML body of the link. An imported SKU or
+                        // label can break these output contexts.
+                        // Original code:
+                        // $link = '<a  href="' . $url . '" data-product_id="' . $id . '" data-product_sku="' . $sku . '" class="button product_type_simple ajax_add_to_cart">' . $request_quote . '</a>';
+                        $link = sprintf(
+                                '<a href="%s" data-product_id="%d" data-product_sku="%s" class="button product_type_simple ajax_add_to_cart">%s</a>',
+                                $url,
+                                absint($id),
+                                esc_attr($sku),
+                                esc_html($request_quote)
+                        );
                         //  return '1617';
                         return $this->gpls_woo_rfq_add_to_cart_link($link, $product);
 
@@ -2385,7 +2497,19 @@ jQuery('.single_add_to_cart_button,.storefront-sticky-add-to-cart__content-butto
                         $sku = $product->get_sku();
                         //$url=esc_url($product->add_to_cart_url());
                         $url = esc_url($product->get_permalink());
-                        $link = '<a  href="' . $url . '" data-product_id="' . $id . '" data-product_sku="' . $sku . '" class="button product_type_simple ajax_add_to_cart">' . $request_quote . '</a>';
+                        // RFQ-XSS-20 Read More link in standard quote checkout.
+                        // The stored product SKU is concatenated into the data-product-sku attribute. The
+                        // saved Read More wording also enters the HTML body of the link. An imported SKU or
+                        // label can break these output contexts.
+                        // Original code:
+                        // $link = '<a  href="' . $url . '" data-product_id="' . $id . '" data-product_sku="' . $sku . '" class="button product_type_simple ajax_add_to_cart">' . $request_quote . '</a>';
+                        $link = sprintf(
+                                '<a href="%s" data-product_id="%d" data-product_sku="%s" class="button product_type_simple ajax_add_to_cart">%s</a>',
+                                $url,
+                                absint($id),
+                                esc_attr($sku),
+                                esc_html($request_quote)
+                        );
                         //  return '1670';
                         return $this->gpls_woo_rfq_add_to_cart_link($link, $product);
 

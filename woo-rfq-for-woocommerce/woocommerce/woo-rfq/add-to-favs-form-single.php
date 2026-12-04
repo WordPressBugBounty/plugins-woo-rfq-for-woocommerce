@@ -1,4 +1,11 @@
 <?php
+/**
+ * Add to favorites form on the single product page
+ *
+ * This template can be overridden by copying it to yourtheme/woocommerce/woo-rfq/add-to-favs-form-single.php.
+ * @author  Neah Plugins
+ * @version 1
+ */
 // phpcs:ignoreFile
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -11,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 ob_start();
 $product_id=$product->get_id();
-np_write_log($product_id, __FILE__, __LINE__);
+
 wc_get_template('woo-rfq/add-to-favs-link.php',
     array('product_id'=>$product_id), '', gpls_woo_rfq_WOO_PATH);
 $fav_link = ob_get_clean();
@@ -23,8 +30,9 @@ $fav_link = ob_get_clean();
       data-fav-product-id='<?php echo  $product_id  ?>'
       action='add-to-favs' method='post'>
     <input type='hidden' value='<?php echo $product_id; ?>' name='product_id' id='product_id'/>
-                        <?php $nonce = wp_create_nonce('fav_id_nonce');
-                        wp_nonce_field('fav_id_nonce'); ?>
+                        <?php /* $nonce = wp_create_nonce('fav_id_nonce');
+                           wp_nonce_field('fav_id_nonce'); */
+                        wp_nonce_field(gpls_woo_rfq_favorites_nonce_action('fav_id_nonce')); ?>
 
    <div>
        <div id='fav_link_<?php echo $product_id; ?>' style='display:block;float:left'><?php echo $fav_link ?></div>

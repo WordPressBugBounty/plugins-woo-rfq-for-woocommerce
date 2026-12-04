@@ -36,10 +36,23 @@ if (!class_exists('GPLS_Woo_RFQ_Settings')) {
                     && wp_verify_nonce( sanitize_key(wp_unslash( $_REQUEST['_wpnonce'] )), 'woocommerce-settings' ) ) {
                    // add_action('admin_notices', array($this, 'settings_gpls_woo_rfq_revert_to_classic_notice'));
 
+                    // RFQ-SEC-06 Settings can rewrite pages without checking page edit permissions.
+                    // A WooCommerce settings nonce does not grant permission to edit either target page.
+                    // $cart_page_id=get_option( 'woocommerce_cart_page_id' );
+                    // $checkout_page_id=get_option( 'woocommerce_checkout_page_id' );
+                    // Suggested fix - Check edit_post for both pages before either update.
+                    $cart_page_id = absint(get_option('woocommerce_cart_page_id'));
+                    $checkout_page_id = absint(get_option('woocommerce_checkout_page_id'));
+                    if (!$cart_page_id || !$checkout_page_id) {
+                        return 'no';
+                    }
 
 
-
-                    $cart_page_id=get_option( 'woocommerce_cart_page_id' );
+                    if (!current_user_can('edit_post', $cart_page_id)
+                        || !current_user_can('edit_post', $checkout_page_id)) {
+                        WC_Admin_Settings::add_error(__('You do not have permission to revert to classic Cart and Checkout pages. Please contact an administrator who can edit both pages.', 'woo-rfq-for-woocommerce'));
+                        return 'no';
+                    }
 
                     if(function_exists('wp_save_post_revision'))
                     wp_save_post_revision($cart_page_id);
@@ -52,7 +65,7 @@ if (!class_exists('GPLS_Woo_RFQ_Settings')) {
                     wp_update_post($post_arr_cart);
 
 
-                    $checkout_page_id=get_option( 'woocommerce_checkout_page_id' );
+                    // Checkout page ID was resolved and authorized above.
 
                     if(function_exists('wp_save_post_revision'))
                     wp_save_post_revision($cart_page_id);
@@ -64,7 +77,11 @@ if (!class_exists('GPLS_Woo_RFQ_Settings')) {
                     );
                     wp_update_post($post_arr_checkout);
 
-                    add_action('admin_notices', array($this, 'settings_gpls_woo_rfq_revert_to_classic_notice'));
+                    WC_Admin_Settings::add_message(wp_kses_post(__('Cart and Checkout pages have been reverted to classic cart and checkout using shortcodes.
+              ', 'woo-rfq-for-woocommerce'), '<span style="color: green; font-weight: bold">', '</span>'));
+
+
+                   // add_action('admin_notices', array($this, 'settings_gpls_woo_rfq_revert_to_classic_notice'));
 
                     $value = 'no';
                 }

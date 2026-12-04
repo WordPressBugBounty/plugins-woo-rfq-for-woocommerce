@@ -1,10 +1,10 @@
 <?php
 /**
  * Empty cart page
+ * @author  Neah Plugins
+ * This template can be overridden by copying it to yourtheme/woocommerce/woo-rfq/rfq-cart-favs-empty.php.
  *
- * This template can be overridden by copying it to yourtheme/woocommerce/woo-rfq/rfq-cart-empty.php.
- *
-
+ * @version 1
  */
 // phpcs:ignoreFile
 if ( ! defined( 'ABSPATH' ) ) {
@@ -34,7 +34,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<?php
             $return_to_shop = get_option('rfq_cart_wordings_return_to_shop', __('Return To Shop', 'woo-rfq-for-woocommerce'));
             $return_to_shop = __($return_to_shop, 'woo-rfq-for-woocommerce');
-            echo ($return_to_shop);
+            // RFQ-XSS-16 Favorites Return to Shop label.
+            // The template prints the stored Return to Shop label directly as link markup. Older
+            // or imported settings can contain HTML.
+            // Original code:
+            // echo ($return_to_shop);
+            echo esc_html($return_to_shop);
 
             ?>
 		</a>

@@ -8,7 +8,7 @@
  *
  * @author  Neah Plugins
  * @author  WooThemes
-
+ * @version 1
  */
 
 if (!defined('ABSPATH')) {

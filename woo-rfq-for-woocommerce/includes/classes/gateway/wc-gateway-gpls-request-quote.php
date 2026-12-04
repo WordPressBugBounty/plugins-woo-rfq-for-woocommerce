@@ -92,23 +92,33 @@ if (!class_exists('WC_Gateway_GPLS_Request_Quote') && class_exists('WC_Payment_G
         /**
          * Output for the order received page.
          */
-        public function thankyou_page()
+        public function thankyou_page($order_id)
         {
             $order=false;
-
 
             // phpcs:ignore WordPress.Security.NonceVerification.Recommended
             if (isset($_GET['key'])) // phpcs: WordPress.Security.NonceVerification.Recommended
             {
+                // Security review: this callback uses the request key to choose an order for a metadata write.
+                // The write should be tied to the order already resolved by the WooCommerce hook.
                 // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-                $order_key = sanitize_text_field( wp_unslash( $_GET['key'] ?? '' ) );// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+               // $order_key = sanitize_text_field( wp_unslash( $_GET['key'] ?? '' ) );// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+                // Proposed fix: replace the callback with a read-only render using the hook's order ID.
+                // public function thankyou_page($order_id) {
+                 //    $order = wc_get_order($order_id);
+                 //    if ($order && $this->id === $order->get_payment_method() && $this->instructions) {
+                 //        echo wp_kses_post(wpautop(wptexturize($this->instructions)));
+                  //   }
+                // }
 
-                $order_id = wc_get_order_id_by_order_key($order_key);
+               // $order_id = wc_get_order_id_by_order_key($order_key);
                 $order = wc_get_order($order_id);
 
             }
 
-            if ($order && !$order->get_meta('_gpls_thx_visited')&& $this->instructions) {
+            if ($order
+                && !$order->get_meta('_gpls_thx_visited')
+                && $this->id === $order->get_payment_method() && $this->instructions) {
                 echo wp_kses_post(wpautop(wptexturize($this->instructions)));
                 $order->add_meta_data('_gpls_thx_visited','yes');
                 $order->save_meta_data();

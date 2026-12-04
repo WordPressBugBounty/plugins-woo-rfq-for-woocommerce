@@ -5,7 +5,8 @@
  * Customer note email
  *
  * This template can be overridden by copying it to yourtheme/woocommerce/emails/customer-note.php.
- *
+
+ * @version 1
  */
 
 if (!defined('ABSPATH')) {
@@ -31,14 +32,28 @@ if ($show_prices == false) {
  */
 
 do_action('woocommerce_email_header', $email_heading, $email);
-if ($content_intro != "") echo '<p>' . ($content_intro) . '</p>';
+// RFQ-XSS-33 Email introduction markup.
+// Saved email wording can supply unsafe markup to the HTML template.
+// if ($content_intro != "") echo '<p>' . ($content_intro) . '</p>';
+// Suggested fix - Allow safe post HTML with wp_kses_post() and handle callers that omit the intro.
+if (isset($content_intro) && '' !== $content_intro) {
+    echo '<p>' . wp_kses_post($content_intro) . '</p>';
+}
 
 ?>
 
 
     <p><?php printf((__("Hello, a note has just been added to your order:", 'woo-rfq-for-woocommerce'))); ?></p>
 
-    <blockquote><?php echo (wpautop(wptexturize(($customer_note)))) ?></blockquote>
+    <blockquote><?php /* RFQ-XSS-27 Stored customer-facing order note in HTML email.
+     * The notification template renders the stored order note as HTML. Typography and
+     * paragraph formatting do not filter stored markup supplied by an integration or
+     * imported data.
+     *
+     * Original code:
+     * echo (wpautop(wptexturize(($customer_note))))
+     */
+    echo wp_kses_post(wpautop(wptexturize($customer_note))); ?></blockquote>
 
 <?php
 
@@ -145,7 +160,11 @@ do_action('woocommerce_email_customer_details', $order, $sent_to_admin, $plain_t
 
 
 if ( $additional_content ) {
-    echo ( wpautop( wptexturize( $additional_content ) ) );
+    // RFQ-XSS-34 Additional email content.
+    // Saved email content reaches the HTML template after formatting without an HTML allowlist.
+    // echo ( wpautop( wptexturize( $additional_content ) ) );
+    // Suggested fix - Apply wp_kses_post() after formatting to retain supported markup.
+    echo wp_kses_post(wpautop(wptexturize($additional_content)));
 }
 
 

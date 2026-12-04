@@ -53,11 +53,19 @@ foreach ( $items as $item_id => $item ) :
                 }
 
                 // Product name
-                echo (apply_filters( 'woocommerce_order_item_name', $item->get_name(), $item, false ));
+                // RFQ-XSS-47 Email order-item name.
+                // The saved item name and filter result are interpreted as HTML.
+                // echo (apply_filters( 'woocommerce_order_item_name', $item->get_name(), $item, false ));
+                // Suggested fix - Apply wp_kses_post() after the filter to retain supported markup.
+                echo wp_kses_post(apply_filters('woocommerce_order_item_name', $item->get_name(), $item, false));
 
                 // SKU
                 if ( $show_sku && is_object( $product ) && $product->get_sku() ) {
-                    echo ' (#' . ($product->get_sku()) . ')';
+                    // RFQ-XSS-48 Email product SKU.
+                    // The saved product SKU is printed as HTML text without escaping.
+                    // echo ' (#' . ($product->get_sku()) . ')';
+                    // Suggested fix - Escape the SKU with esc_html().
+                    echo ' (#' . esc_html($product->get_sku()) . ')';
                 }
 
                 // allow other plugins to add additional product information here
@@ -91,7 +99,13 @@ foreach ( $items as $item_id => $item ) :
         <tr>
             <td colspan="3" style="text-align:<?php echo ($text_align); ?>;
                     vertical-align:middle; border: 1px solid #eee; font-family: 'Helvetica Neue', Helvetica, Roboto, Arial, sans-serif;">
-                <?php echo (wpautop( do_shortcode( ( $purchase_note ) ) )); ?></td>
+                <?php
+                    // RFQ-XSS-51 Email product purchase note.
+                    // The stored purchase note and expanded shortcode output reach HTML without an allowlist.
+                    // echo (wpautop( do_shortcode( ( $purchase_note ) ) ));
+                    // Suggested fix - Apply wp_kses_post() after shortcode expansion and formatting.
+                    echo wp_kses_post(wpautop(do_shortcode($purchase_note)));
+                ?></td>
         </tr>
     <?php endif; ?>
 

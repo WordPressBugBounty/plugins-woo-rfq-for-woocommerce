@@ -3,7 +3,8 @@
  * Admin new RFQ email
  *
  * This template can be overridden by copying it to yourtheme/woocommerce/emails/admin-new-rfq.php.
- *
+
+ * @version 1
  */
 // phpcs:ignoreFile
 if (!defined('ABSPATH')) {
@@ -24,8 +25,19 @@ $show_image=apply_filters('rfqtk_email_show_image',$show_image,$email);
 ?>
 <?php do_action('woocommerce_email_header', $email_heading, $email); ?>
 
-    <p><?php  /* translators: %s: customer */ printf((__('You have received an request for a quote from %s. The request is as follows:', 'woo-rfq-for-woocommerce')),
-            ($order->get_formatted_billing_full_name())); ?></p>
+    <p><?php  /* translators: %s: customer */ /* RFQ-XSS-23 Billing name in HTML email.
+     * The template inserts the order's persisted billing name as HTML. Standard checkout
+     * sanitizes names, but order imports and integrations can pass other stored values.
+     * The plain-text path also constructs HTML before conversion.
+     *
+     * Original code:
+     * printf((__('You have received an request for a quote from %s. The request is as follows:', 'woo-rfq-for-woocommerce')),
+     * ($order->get_formatted_billing_full_name()));
+     */
+    printf(
+        esc_html__('You have received an request for a quote from %s. The request is as follows:', 'woo-rfq-for-woocommerce'),
+        esc_html($order->get_formatted_billing_full_name())
+    ); ?></p>
 
 <?php do_action('woocommerce_email_before_order_table', $order, $sent_to_admin, $plain_text, $email); ?>
 
@@ -110,7 +122,11 @@ $show_image=apply_filters('rfqtk_email_show_image',$show_image,$email);
 
 <?php
 if ($additional_content) {
-    echo (wpautop(wptexturize($additional_content)));
+    // RFQ-XSS-32 Additional email content.
+    // Saved email content reaches the HTML template after formatting without an HTML allowlist.
+    // echo (wpautop(wptexturize($additional_content)));
+    // Suggested fix - Apply wp_kses_post() after formatting to retain supported markup.
+    echo wp_kses_post(wpautop(wptexturize($additional_content)));
 }
 ?>
 

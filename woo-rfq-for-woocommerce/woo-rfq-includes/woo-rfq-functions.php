@@ -138,104 +138,34 @@ if (!function_exists('np_is_array')) {
 }
 
 if (!function_exists('rfqtk_first_main')) {
-
     function rfqtk_first_main()
     {
-
-        $rfq_page = get_option('rfq_cart_sc_section_show_link_to_rfq_page', '');
-
-
-        // This runs before WooCommerce or post types is loaded. Can't use wp_query functions either.
-        //get info see if this is thank you page for a quote( maybe hide prices or a real payment(show payments.
-
-        $exit = false;
-        //  WordPress.Security.NonceVerification.Recommended
-//WooCommerce payment page no nonce
-        // phpcs:disable
-
-        if (isset($_REQUEST['pay_for_order']) && (isset($_REQUEST['key'])
-                //  WordPress.Security.NonceVerification.Recommended
-                && strpos(sanitize_key(wp_unslash($_REQUEST['key'])), 'wc_order_', 0) === 0))//  WordPress.Security.NonceVerification.Recommended
-        {
-
-            $GLOBALS["gpls_woo_rfq_show_prices"] = "yes";
-            $GLOBALS["hide_for_visitor"] = "no";
-
-            // $exit = true;
+        // WooCommerce uses an order key on the payment page.
+        if (isset($_REQUEST['pay_for_order'], $_REQUEST['key'])
+            && is_string($_REQUEST['key'])
+            && strpos(sanitize_key(wp_unslash($_REQUEST['key'])), 'wc_order_') === 0
+        ) {
+            $GLOBALS['gpls_woo_rfq_show_prices'] = 'yes';
+            $GLOBALS['hide_for_visitor'] = 'no';
             return true;
         }
 
-        $url = '';
-
-        if (function_exists('get_site_url')) {
-            //   WordPress.Security.NonceVerification.Recommended
-            //WooCommerce payment page no nonce
-
-            if (isset($_SERVER['REQUEST_URI'])) {
-                $url = get_site_url() . sanitize_url(wp_unslash($_SERVER['REQUEST_URI']));
-
-            }
-
-        }
-
-        $order_id = false;
-        $post_status = false;
-
-        $has_string = strpos($url, 'order-received');
-
-        $hops = get_option('woocommerce_custom_orders_table_enabled');
-
-
-//   WordPress.Security.NonceVerification.Recommended
-        //WooCommerce payment page no nonce
-        if ($has_string !== false && (isset($_REQUEST['key'])
-                && strpos(sanitize_key(wp_unslash($_REQUEST['key'])), 'wc_order_', 0) === 0))//   WordPress.Security.NonceVerification.Recommended
-        {
-
-            global $wpdb;
-            //  
-            if ($hops !== "yes") {
-
-                $order_id = $wpdb->get_var($wpdb->prepare("SELECT post_id 
-            FROM {$wpdb->prefix}postmeta WHERE meta_key = '_order_key' AND meta_value = %s", sanitize_key(wp_unslash($_REQUEST['key']))));
-
-                //   WordPress.DB.DirectDatabaseQuery
-                $post_status = $wpdb->get_var($wpdb->prepare("SELECT post_status FROM {$wpdb->prefix}posts WHERE ID = %s", $order_id));
-            } else {
-
-                //   WordPress.DB.DirectDatabaseQuery
-                $order_id = $wpdb->get_var($wpdb->prepare("SELECT order_id FROM {$wpdb->prefix}wc_order_operational_data
-                WHERE order_key = %s", sanitize_key(wp_unslash($_REQUEST['key']))));//db call ok
-
-                //   WordPress.DB.DirectDatabaseQuery
-                $post_status = $wpdb->get_var($wpdb->prepare("SELECT status FROM {$wpdb->prefix}wc_orders WHERE id = %s", $order_id));
-
-            }
-
-
-            if (class_exists('GPLS_WOO_RFQ_PLUS') && get_option('rfq_cart_sc_section_hide_price_to_thankyou_page', 'no') == 'yes'
-                && ($post_status == 'wc-gplsquote-req'
-                    || $post_status == 'gplsquote-req')) {
-
-                $GLOBALS["gpls_woo_rfq_show_prices"] = "no";
-                $GLOBALS["hide_for_visitor"] = "yes";
-            }
-
-
-            if ($post_status !== 'wc-gplsquote-req') {
-                $GLOBALS["gpls_woo_rfq_show_prices"] = "yes";
-                $GLOBALS["hide_for_visitor"] = "no";
-
-                //$exit = true;
-                return true;
-            }
-        }
-
-        return $exit;
-
+        return false;
     }
-// phpcs:enable
+}
 
+function gpls_woo_rfq_get_order_received_key()
+{
+    if (!isset($_SERVER['REQUEST_URI'], $_REQUEST['key'])
+        || !is_string($_REQUEST['key'])
+        || strpos(sanitize_url(wp_unslash($_SERVER['REQUEST_URI'])), 'order-received') === false
+    ) {
+        return '';
+    }
+
+    // Order keys are case-sensitive.
+    $order_key = sanitize_text_field(wp_unslash($_REQUEST['key']));
+    return strpos($order_key, 'wc_order_') === 0 ? $order_key : '';
 }
 
 
@@ -1174,22 +1104,12 @@ if (!function_exists('gpls_woo_rfq_main_after_setup_theme')) {
          * Clear cache if the user is saving any settings page in the admin dashboard.
          */
         function gpls_global_admin_settings_clear_cache() {
-
-
-
-           // np_write_log($_REQUEST  , __FILE__, __LINE__);
-
+return;
             // Only run if we are in the admin dashboard and a settings form was submitted
             if ( is_admin() && isset($_POST) && count($_POST) >0) {
-              //  np_write_log($_REQUEST  , __FILE__, __LINE__);
-
-
-              //  np_write_log($_REQUEST['page']  , __FILE__, __LINE__);
-              //  np_write_log($_REQUEST['tab']  , __FILE__, __LINE__);
 
                 global $wp;
-             //   $current_url = home_url(add_query_arg(array($_GET), $wp->request));
-             //   np_write_log($current_url , __FILE__, __LINE__);
+
 
                 // Optional: Narrow it down to a specific settings section/group
                 if ( (isset($_REQUEST['page']) && $_REQUEST['page'] == 'wc-settings')
@@ -1209,7 +1129,7 @@ if (!function_exists('gpls_woo_rfq_main_after_setup_theme')) {
 
                     function gpls_global_admin_RefreshCache()
                     {
-                        //   np_write_log(did_action( 'shutdown' ), __FILE__, __LINE__);
+
                         if ( did_action( 'shutdown' ) > 1 ) {
                             return 0;
                         }
@@ -1220,28 +1140,26 @@ if (!function_exists('gpls_woo_rfq_main_after_setup_theme')) {
                         //disable clearing cache for now
                         return;
 
-                        // np_write_log('gpls_global_admin_RefreshCache', __FILE__, __LINE__);
+
 
 // 1. Flush the WordPress Internal Object Cache
                         wp_cache_flush();
 // 2. Clear WP Rocket
                         if (function_exists('rocket_clean_domain')) {
                             rocket_clean_domain();
-                            //   np_write_log("rocket_clean_domain", __FILE__, __LINE__);
+
                         }
 // 3. Clear LiteSpeed Cache
                         if (class_exists('LiteSpeed\Purge')) {
                             if (function_exists('rocket_clean_domain')) {
                                 rocket_clean_domain();
                             }
-                            //  np_write_log("LiteSpeed", __FILE__, __LINE__);
+
 
                             LiteSpeed\Purge::purge_all();
                         }
 // 4. Clear W3 Total Cache
                         if (function_exists('w3tc_flush_all')) {
-
-
                             // np_write_log("w3tc_flush_all", __FILE__, __LINE__);
 
                             w3tc_flush_all();
@@ -1298,7 +1216,7 @@ if (!function_exists('gpls_woo_rfq_main_after_setup_theme')) {
          */
 
 
-        add_action( 'admin_init', 'gpls_global_admin_settings_clear_cache',1000 );
+     //   add_action( 'admin_init', 'gpls_global_admin_settings_clear_cache',1000 );
 
 
 
@@ -1659,8 +1577,6 @@ if (!function_exists('gpls_woo_rfq_main_after_setup_theme')) {
                 $rfq_enable = gpls_woo_get_rfq_enable($product);
 
 //
-               //$normal_checkout_show_prices = get_option('settings_gpls_woo_rfq_normal_checkout_show_prices', 'no') == 'yes';
-               // np_write_log($normal_checkout_show_prices, __FILE__, __LINE__);
 
                 if($rfq_enable == "yes"  ) {
                       return  false ;
@@ -2145,9 +2061,15 @@ function np_get_fav_rec($user_id)
     //custom table no wrappers or caching avaialable or needed
     //db call ok; no-cache ok
     // phpcs:ignore WordPress.DB.DirectDatabaseQuery
-    $faves_result = $wpdb->get_results("SELECT *
-        FROM {$wpdb->base_prefix}npxyzfavs 
-        WHERE user_id = {$user_id}",ARRAY_A); //db call ok
+    // RFQ-SQL-07 Favorites lookup interpolated the user ID.
+    // The former query relied on callers to supply an integer.
+   // $faves_result = $wpdb->get_results("SELECT *
+     //   FROM {$wpdb->base_prefix}npxyzfavs
+     //   WHERE user_id = {$user_id}",ARRAY_A); //db call ok
+    // Suggested fix - Bind the user ID with the %d placeholder.
+     $faves_result = $wpdb->get_results($wpdb->prepare(
+        "SELECT * FROM {$wpdb->base_prefix}npxyzfavs WHERE user_id = %d", $user_id
+     ), ARRAY_A);//db call ok
 
 
 
@@ -2221,35 +2143,76 @@ function np_delete_fav_rec_by_product_id($product_id)
 }
 
 
+// RFQ-SEC-05 Guest favorites nonces were shared across anonymous sessions.
+// The fixed action let any guest obtain a token accepted for other guest sessions.
+// Suggested fix - Include the current RFQ session ID in guest favorites nonce actions.
+function gpls_woo_rfq_favorites_nonce_action($action)
+{
+    return is_user_logged_in() ? $action : $action . ':' . gpls_woo_rfq_cart_tran_key();
+}
+
 function gplswoo_ajax_add_to_favs()
 {
 
-    $data = $_POST['data'];
-
-    $parsed_url = parse_url($data);
-
-    $query = $parsed_url['path'];
-
-
-    if (!empty($query)) {
-        parse_str($query, $query_params);
-
-        $product_id = $query_params['product_id'];
-
-        $_wpnonce = $query_params['_wpnonce'];
-
+    // RFQ-SEC-02 Favorites AJAX trusts request shape and product ID.
+    // Malformed form data and missing products can interrupt the publicly reachable handler.
+    // $data = $_POST['data'];
+    //
+    // $parsed_url = parse_url($data);
+    //
+    // $query = $parsed_url['path'];
+    //
+    //
+    // if (!empty($query)) {
+    // parse_str($query, $query_params);
+    //
+    // $product_id = $query_params['product_id'];
+    //
+    // // Security review: the handler reads the nonce but never verifies it before writing favorites.
+    // // A request that carries the customer's cookies can change their favorites without a valid token.
+    // //    $_wpnonce = $query_params['_wpnonce'];
+    //
+    // }
+    // // Proposed fix: require POST and verify the nonce before any write.
+    // $nonce = $query_params['_wpnonce'] ?? '';
+    // if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST'
+    // || !is_string($nonce) || !wp_verify_nonce($nonce, 'fav_id_nonce')) {
+    // wp_send_json_error('Invalid favorites request.', 403);
+    // }
+    // // Use the same session-specific nonce action in the form and handler for guests.
+    //
+    // require_once(gpls_woo_rfq_DIR . 'wp-session-manager/wp-session-manager.php');
+    // require_once(ABSPATH . 'wp-includes/class-phpass.php');
+    //
+    // if (!is_user_logged_in()) {
+    //
+    // $gpls_woo_fav_array = gpls_woo_rfq_get_item('gpls_woo_fav_array');
+    // }
+    //
+    // if (!$gpls_woo_fav_array) {
+    //
+    // $gpls_woo_fav_array = array();
+    // }
+    // Suggested fix - Require a POST with serialized form data and a valid session nonce and public product.
+    $data = $_POST['data'] ?? null;
+    if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST' || !is_string($data)) {
+        wp_send_json_error('Invalid favorites request.', 400);
     }
 
-    require_once(gpls_woo_rfq_DIR . 'wp-session-manager/wp-session-manager.php');
-    require_once(ABSPATH . 'wp-includes/class-phpass.php');
-
-    if (!is_user_logged_in()) {
-
-        $gpls_woo_fav_array = gpls_woo_rfq_get_item('gpls_woo_fav_array');
+    parse_str(wp_unslash($data), $query_params);
+    $nonce = $query_params['_wpnonce'] ?? '';
+    if (!is_string($nonce) || !wp_verify_nonce($nonce, gpls_woo_rfq_favorites_nonce_action('fav_id_nonce'))) {
+        wp_send_json_error('Invalid favorites request.', 403);
     }
 
-    if (!$gpls_woo_fav_array) {
+    $product_id = filter_var($query_params['product_id'] ?? null, FILTER_VALIDATE_INT, array('options' => array('min_range' => 1)));
+    $product = $product_id ? wc_get_product($product_id) : false;
+    if (!$product || 'publish' !== $product->get_status()) {
+        wp_send_json_error('Invalid product.', 400);
+    }
 
+    $gpls_woo_fav_array = is_user_logged_in() ? array() : gpls_woo_rfq_get_item('gpls_woo_fav_array');
+    if (!is_array($gpls_woo_fav_array)) {
         $gpls_woo_fav_array = array();
     }
 
@@ -2273,8 +2236,7 @@ function gplswoo_ajax_add_to_favs()
             $last=$user->user_lastname;
         }
 
-        $product=wc_get_product($product_id);
-
+        // $product=wc_get_product($product_id);
         $image_id = $product->get_image_id();
         $product_image = wp_get_attachment_image_url( $image_id, 'thumbnail' );
         $image_url = wp_get_attachment_image_url( $image_id, 'thumbnail' );
@@ -2325,19 +2287,26 @@ function gplswoo_add_user_login_action( $user_login, $user ) {
     }
 
     foreach ($gpls_woo_fav_array as $product_id => $cart_item) {
-
         $product=wc_get_product($product_id);
 
+        if (!$product || 'publish' !== $product->get_status() || post_password_required($product->get_id())) {
+            continue;
+        }
+        // Security review: wc_get_product() can return false for an invalid or deleted favorite.
+        // Calling get_image_id() on that value can interrupt login during favorites migration.
         $image_id = $product->get_image_id();
+        // Proposed fix: move this guard above the image lookup.
+        // if (!$product || 'publish' !== $product->get_status() || post_password_required($product->get_id())) {
+        //     continue;
+        // }
+        // Validate positive integer IDs and apply the same access check before either favorites handler saves them.
         $product_image = wp_get_attachment_image_url( $image_id, 'thumbnail' );
         $image_url = wp_get_attachment_image_url( $image_id, 'thumbnail' );
         if ( $image_url ) {
             $product_image= '<img style="max-width:100px;max-height:100px" src="' . esc_url( $image_url ) . '" alt="' . esc_attr( $product->get_name() ) . '" />';
         }
 
-
         $product_url=$product->get_permalink();
-
 
         np_add_fav_rec($user->ID, $product_id,$first,
             $last,$user->user_email,

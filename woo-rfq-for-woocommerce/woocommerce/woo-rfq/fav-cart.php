@@ -1,6 +1,9 @@
 <?php
 /**
  * WOO-RFQ-List
+ * This template can be overridden by copying it to yourtheme/woocommerce/woo-rfq/fav-cart.php.
+ * @author  Neah Plugins
+ * @version 1
  */
 // phpcs:ignoreFile
 if (!defined('ABSPATH')) {
@@ -92,7 +95,14 @@ if (!$gpls_woo_fav_array) {
 
     <?php do_action('gpls_woo_rfq_before_fav_cart'); ?>
 
-    <form name="rfqfavform" id="rfqform" class="rfqform" action="<?php echo($wc_get_update_url); ?>"
+    <form name="rfqfavform" id="rfqform" class="rfqform" action="<?php /* RFQ-XSS-11 Favorites form action.
+     * The form prints the saved Favorites URL inside a quoted action attribute. An
+     * unsafe scheme or a quote can change how the browser parses or submits this form.
+     *
+     * Original code:
+     * echo($wc_get_update_url);
+     */
+    echo esc_url($wc_get_update_url, array('http', 'https')); ?>"
           method="post" enctype="multipart/form-data">
 
 
@@ -101,7 +111,8 @@ if (!$gpls_woo_fav_array) {
                    value="<?php echo($global_product_id); ?>"/>
         <?php endif; ?>
 
-        <?php $nonce = wp_create_nonce('gpls_woo_rfq_handle_rfq_fav_cart_nonce'); ?>
+        <?php /* $nonce = wp_create_nonce('gpls_woo_rfq_handle_rfq_fav_cart_nonce'); */
+        $nonce = wp_create_nonce(gpls_woo_rfq_favorites_nonce_action('gpls_woo_rfq_handle_rfq_fav_cart_nonce')); ?>
         <div class="woocommerce gpls_woo_rfq_request_page">
 
             <div class="woocommerce gpls_woo_rfq_request_cart">
@@ -186,11 +197,22 @@ if (!$gpls_woo_fav_array) {
                                 <td class="product-name  cart_td"
                                     data-title="<?php printf((__('Product', 'woo-rfq-for-woocommerce'))); ?>">
                                     <?php
+                                    // RFQ-XSS-53 Cart product names.
+                                    // Stored product titles and filtered names reach cart HTML without an allowlist.
+                                    // Original code:
+                                    // if (!$product_permalink) {
+                                    //     echo (apply_filters('woocommerce_cart_item_name', $_product->get_title(),
+                                    //             $cart_item, $cart_item_key)) . '&nbsp;';
+                                    // } else {
+                                    //     echo(apply_filters('woocommerce_cart_item_name', sprintf('<a href="%s">%s</a>',
+                                    //         esc_url($product_permalink), $_product->get_title()), $cart_item, $cart_item_key));
+                                    // }
+                                    // Suggested fix - Allow safe HTML on the filtered output to retain links and formatting.
                                     if (!$product_permalink) {
-                                        echo (apply_filters('woocommerce_cart_item_name', $_product->get_title(),
+                                        echo wp_kses_post(apply_filters('woocommerce_cart_item_name', $_product->get_title(),
                                                 $cart_item, $cart_item_key)) . '&nbsp;';
                                     } else {
-                                        echo(apply_filters('woocommerce_cart_item_name', sprintf('<a href="%s">%s</a>',
+                                        echo wp_kses_post(apply_filters('woocommerce_cart_item_name', sprintf('<a href="%s">%s</a>',
                                             esc_url($product_permalink), $_product->get_title()), $cart_item, $cart_item_key));
                                     }
                                     //  do_action( 'woocommerce_after_cart_item_name', $cart_item, $cart_item_key );

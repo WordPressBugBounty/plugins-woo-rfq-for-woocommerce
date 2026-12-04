@@ -1,7 +1,9 @@
 <?php
 /**
  * WOO-RFQ-List
-
+ * This template can be overridden by copying it to yourtheme/woocommerce/woo-rfq/rfq-cart.php.
+ * @author  Neah Plugins
+ * @version 1
  */
 // phpcs:ignoreFile
 if (!defined('ABSPATH')) {
@@ -69,7 +71,14 @@ $gpls_woo_rfq_cart = gpls_woo_rfq_get_item('gpls_woo_rfq_cart');
 
     <?php do_action('gpls_woo_rfq_before_cart'); ?>
 
-    <form name="rfqform" id="rfqform" class="rfqform" action="<?php echo  ($wc_get_update_url); ?>" method="post" enctype="multipart/form-data">
+    <form name="rfqform" id="rfqform" class="rfqform" action="<?php /* RFQ-XSS-10 Quote Request form action.
+     * The form prints the saved Quote Request URL inside a quoted action attribute. An
+     * unsafe scheme or a quote can change how the browser parses or submits this form.
+     *
+     * Original code:
+     * echo  ($wc_get_update_url);
+     */
+    echo esc_url($wc_get_update_url, array('http', 'https')); ?>" method="post" enctype="multipart/form-data">
 
 
         <input type="hidden" name="rfqform_location" id="rfqform_location" value="<?php echo  ($location); ?>" />
@@ -152,10 +161,19 @@ $gpls_woo_rfq_cart = gpls_woo_rfq_get_item('gpls_woo_rfq_cart');
 
                                 <td class="product-name  cart_td" data-title="<?php printf(  (__('Product', 'woo-rfq-for-woocommerce'))); ?>">
                                     <?php
+                                    // RFQ-XSS-52 Cart product names.
+                                    // Stored product titles and filtered names reach cart HTML without an allowlist.
+                                    // Original code:
+                                    // if (!$product_permalink) {
+                                    //     echo  (apply_filters('woocommerce_cart_item_name', $_product->get_title(), $cart_item, $cart_item_key)) . '&nbsp;';
+                                    // } else {
+                                    //     echo  (apply_filters('woocommerce_cart_item_name', sprintf('<a href="%s">%s</a>', esc_url($product_permalink), $_product->get_title()), $cart_item, $cart_item_key));
+                                    // }
+                                    // Suggested fix - Allow safe HTML on the filtered output to retain links and formatting.
                                     if (!$product_permalink) {
-                                        echo  (apply_filters('woocommerce_cart_item_name', $_product->get_title(), $cart_item, $cart_item_key)) . '&nbsp;';
+                                        echo wp_kses_post(apply_filters('woocommerce_cart_item_name', $_product->get_title(), $cart_item, $cart_item_key)) . '&nbsp;';
                                     } else {
-                                        echo  (apply_filters('woocommerce_cart_item_name', sprintf('<a href="%s">%s</a>', esc_url($product_permalink), $_product->get_title()), $cart_item, $cart_item_key));
+                                        echo wp_kses_post(apply_filters('woocommerce_cart_item_name', sprintf('<a href="%s">%s</a>', esc_url($product_permalink), $_product->get_title()), $cart_item, $cart_item_key));
                                     }
                                     //  do_action( 'woocommerce_after_cart_item_name', $cart_item, $cart_item_key );
                                     // Meta data
@@ -244,14 +262,34 @@ $gpls_woo_rfq_cart = gpls_woo_rfq_get_item('gpls_woo_rfq_cart');
                                 <?php do_action('gpls_woo_rfq_cart_actions'); ?>
 
                                 <input   type="submit" class="update-rfq-cart button alt gpls-woo-rfq_update-rfq-cart_button"
-                                         id="update_rfq_cart" formnovalidate="formnovalidate" style="<?php echo  ($gpls_woo_rfq_styles['gpls_woo_rfq_page_update_button_styles']); ?>"
-                                         onmouseover="<?php echo  ($gpls_woo_rfq_styles['gpls_woo_rfq_page_update_button_background_onmouseover'])
-                                             .';'. ($gpls_woo_rfq_styles['gpls_woo_rfq_page_update_button_onmouseover']); ?>"
-                                         onmouseout="<?php echo  ($gpls_woo_rfq_styles['gpls_woo_rfq_page_update_button_onmouseout'])
-                                             .';'. ($gpls_woo_rfq_styles['gpls_woo_rfq_page_update_button_background_onmouseout']); ?>"
+                                         id="update_rfq_cart" formnovalidate="formnovalidate" <?php /* RFQ-XSS-21 Update Quote Request button styling.
+                                          * With RFQ Toolkit styling enabled, saved color options are combined into CSS and
+                                          * JavaScript and passed through the cart style filter. The template prints the CSS
+                                          * raw and emits the generated code as hover handlers.
+                                          *
+                                          * Original style and hover attributes:
+                                          * style="<?php echo  ($gpls_woo_rfq_styles['gpls_woo_rfq_page_update_button_styles']); ?>"
+                                          * onmouseover="<?php echo  ($gpls_woo_rfq_styles['gpls_woo_rfq_page_update_button_background_onmouseover'])                                              .';'. ($gpls_woo_rfq_styles['gpls_woo_rfq_page_update_button_onmouseover']); ?>"
+                                          * onmouseout="<?php echo  ($gpls_woo_rfq_styles['gpls_woo_rfq_page_update_button_onmouseout'])                                              .';'. ($gpls_woo_rfq_styles['gpls_woo_rfq_page_update_button_background_onmouseout']); ?>"
+                                          */ ?>
+                                         style="<?php echo esc_attr(safecss_filter_attr($gpls_woo_rfq_styles['gpls_woo_rfq_page_update_button_styles'])); ?>"
 
 
-                                         name="update_rfq_cart" value="<?php echo  ($confirmation_message); ?>"
+                                         name="update_rfq_cart" value="<?php /*
+                                          * Stored-XSS review - Stored XSS risk. The saved Update Quote Request label is
+                                          * printed inside a quoted value attribute. Settings text sanitization preserves
+                                          * quotes.
+                                          */ /* RFQ-XSS-12 Update Quote Request button value.
+                                           * The saved button label is printed inside a quoted value attribute. A quote in the
+                                           * label can end the attribute and introduce markup.
+                                           *
+                                           * Original code:
+                                           * echo  ($confirmation_message);
+                                           */
+                                          echo esc_attr($confirmation_message); /*
+                                          * Suggested fix - Render $confirmation_message with esc_attr() inside the value
+                                          * attribute.
+                                          */ ?>"
 
                                 />
                             </div>
@@ -290,7 +328,13 @@ $gpls_woo_rfq_cart = gpls_woo_rfq_get_item('gpls_woo_rfq_cart');
 
                         ?>
                         <td align="center" colspan="4" class="info_td"  style="text-align: center;">
-                            <h1 class="woo-rfq-customer-info-header"><?php echo  ($customer_info_label); ?></h1>
+                            <h1 class="woo-rfq-customer-info-header"><?php // RFQ-XSS-29 Customer-information heading.
+                                // The saved label was emitted as HTML. The first escaping change dropped the heading text.
+                                // echo ($customer_info_label);
+                                // esc_html($customer_info_label);
+                                // Suggested fix - Print the translated label as escaped HTML text.
+                                echo esc_html($customer_info_label);
+                            ?></h1>
                         </td>
 
 
@@ -628,9 +672,30 @@ $gpls_woo_rfq_cart = gpls_woo_rfq_get_item('gpls_woo_rfq_cart');
                             <div class="rfq_proceed-to-checkout" >
                                 <input  name="gpls-woo-rfq_checkout_button" id="gpls-woo-rfq_checkout_button"
                                         type="submit" class="button alt gpls-woo-rfq_checkout_button"
-                                        style="<?php echo  ($gpls_woo_rfq_styles['gpls_woo_rfq_page_submit_button_styles']) ?>" value="<?php echo  ($button_text); ?>"
-                                        onmouseover="<?php echo  ($gpls_woo_rfq_styles['gpls_woo_rfq_page_submit_button_background_onmouseover']).';'. ($gpls_woo_rfq_styles['gpls_woo_rfq_page_submit_button_onmouseover']); ?>"
-                                        onmouseout="<?php echo  ($gpls_woo_rfq_styles['gpls_woo_rfq_page_submit_button_onmouseout']).';'. ($gpls_woo_rfq_styles['gpls_woo_rfq_page_submit_button_background_onmouseout']); ?>"
+                                        <?php /* RFQ-XSS-22 Submit Quote button styling.
+                                         * With RFQ Toolkit styling enabled, saved color options are combined into CSS and
+                                         * JavaScript and passed through the cart style filter. The template prints the CSS
+                                         * raw and emits the generated code as hover handlers.
+                                         *
+                                         * Original style and hover attributes:
+                                         * style="<?php echo  ($gpls_woo_rfq_styles['gpls_woo_rfq_page_submit_button_styles']) ?>"
+                                         * onmouseover="<?php echo  ($gpls_woo_rfq_styles['gpls_woo_rfq_page_submit_button_background_onmouseover']).';'. ($gpls_woo_rfq_styles['gpls_woo_rfq_page_submit_button_onmouseover']); ?>"
+                                         * onmouseout="<?php echo  ($gpls_woo_rfq_styles['gpls_woo_rfq_page_submit_button_onmouseout']).';'. ($gpls_woo_rfq_styles['gpls_woo_rfq_page_submit_button_background_onmouseout']); ?>"
+                                         */ ?>
+                                        style="<?php echo esc_attr(safecss_filter_attr($gpls_woo_rfq_styles['gpls_woo_rfq_page_submit_button_styles'])); ?>" value="<?php /*
+                                         * Stored-XSS review - Stored XSS risk. The saved submit label is printed inside a
+                                         * quoted value attribute. Settings text sanitization preserves quotes.
+                                         */ /* RFQ-XSS-13 Submit Quote button value.
+                                          * The saved button label is printed inside a quoted value attribute. A quote in the
+                                          * label can end the attribute and introduce markup.
+                                          *
+                                          * Original code:
+                                          * echo  ($button_text);
+                                          */
+                                         echo esc_attr($button_text); /*
+                                         * Suggested fix - Render the final filtered $button_text with esc_attr() inside
+                                         * the value attribute.
+                                         */ ?>"
 
                                 />
                                 <br />
@@ -657,9 +722,27 @@ $gpls_woo_rfq_cart = gpls_woo_rfq_get_item('gpls_woo_rfq_cart');
                     $address_billing = explode(':',$base_address,2);
                 }
 
+                // RFQ-XSS-54 Default billing country in inline JavaScript.
+                // The saved WooCommerce country value is placed directly inside a JavaScript string.
+                // Original code:
+                // $script = "
+                //
+                //     jQuery('#rfq_billing_country').val('".$address_billing[0]."');
+                //
+                //
+                //     if( jQuery('#rfq_billing_country').val() =='US'){
+                //  jQuery('#rfq_state_text').val('');
+                //  jQuery('#rfq_state_text').attr('required',false);
+                //      }else{
+                //  jQuery('#rfq_state_select').val('');
+                //   jQuery('#rfq_state_select').attr('required',false);
+                //      }
+                // ";
+                // Suggested fix - Encode the country as a JSON string with script-safe escaping.
+                $country_json = wp_json_encode($address_billing[0], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
                 $script = "
 
-    jQuery('#rfq_billing_country').val('".$address_billing[0]."');
+    jQuery('#rfq_billing_country').val({$country_json});
     
 
     if( jQuery('#rfq_billing_country').val() =='US'){

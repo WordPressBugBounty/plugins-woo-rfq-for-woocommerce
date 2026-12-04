@@ -98,8 +98,19 @@ if (!class_exists('gpls_woo_rfq_functions')) {
             if ($update_rfq_cart_button != '') {
 
                 $custom_js = "jQuery( document ).bind('ready ajaxComplete', function() {";
-                $custom_js .= "jQuery(\".actions [name='update_cart']\").text('" . $update_rfq_cart_button . "');";
-                $custom_js .= "jQuery(\".actions [name='update_cart']\").val('" . $update_rfq_cart_button . "');";
+                // RFQ-XSS-01 Update-cart label in inline JavaScript.
+                // The saved update-cart label is concatenated into JavaScript string literals. The
+                // settings text sanitizer preserves quotes, so a stored label can change the script
+                // when a storefront page loads.
+                // Original code:
+                // $custom_js .= "jQuery(\".actions [name='update_cart']\").text('" . $update_rfq_cart_button . "');";
+                // $custom_js .= "jQuery(\".actions [name='update_cart']\").val('" . $update_rfq_cart_button . "');";
+                $update_label_json = wp_json_encode(
+                    (string) $update_rfq_cart_button,
+                    JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT
+                );
+                $custom_js .= "jQuery(\".actions [name='update_cart']\").text(" . $update_label_json . ");";
+                $custom_js .= "jQuery(\".actions [name='update_cart']\").val(" . $update_label_json . ");";
                 $custom_js .= "jQuery(\".actions [name='update_cart']\").show();";
                 $custom_js .= "});";
 
@@ -114,10 +125,21 @@ if (!class_exists('gpls_woo_rfq_functions')) {
 
             if ($view_your_cart_text != '') {
 
+                // RFQ-XSS-02 View List label in inline JavaScript.
+                // The saved View List label enters two inline JavaScript strings. The browser parses
+                // the script before jQuery treats the label as text.
+                // Original code:
+                // $custom_js .= "jQuery(document).bind('wc_fragments_loaded ajaxComplete', function(){
+                //         jQuery('.added_to_cart').text('" . $view_your_cart_text . "');});";
+                // 
+                // $custom_js .= " jQuery('.woocommerce-message .wc-forward').text('" . $view_your_cart_text . "');";
+                $view_label_json = wp_json_encode(
+                    (string) $view_your_cart_text,
+                    JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT
+                );
                 $custom_js .= "jQuery(document).bind('wc_fragments_loaded ajaxComplete', function(){
-        jQuery('.added_to_cart').text('" . $view_your_cart_text . "');});";
-
-                $custom_js .= " jQuery('.woocommerce-message .wc-forward').text('" . $view_your_cart_text . "');";
+                    jQuery('.added_to_cart').text(" . $view_label_json . ");});";
+                $custom_js .= "jQuery('.woocommerce-message .wc-forward').text(" . $view_label_json . ");";
 
             }
 
@@ -843,10 +865,20 @@ if (!class_exists('gpls_woo_rfq_functions')) {
 
         $rfq_cart_reminder = __('You have items in your Request for Quote Cart', 'woo-rfq-for-woocommerce');
 
-        echo("
-<div class='fqcart-link-div-shop  fqcart-link-div-shop-custom'>{$rfq_cart_reminder}.
- <a  class='rfqcart-link-shop rfqcart-link-shop-custom' href='{$link_to_rfq_page}'' >$view_your_cart_text</a></div>
-"
+        // RFQ-XSS-09 Quote reminder on order confirmation.
+        // The thank-you hook interpolates a saved quote URL into href and the saved View
+        // List label into link text without contextual escaping.
+        // Original code:
+        // echo("
+        // <div class='fqcart-link-div-shop  fqcart-link-div-shop-custom'>{$rfq_cart_reminder}.
+        //  <a  class='rfqcart-link-shop rfqcart-link-shop-custom' href='{$link_to_rfq_page}'' >$view_your_cart_text</a></div>
+        // "
+        // );
+        printf(
+            '<div class="fqcart-link-div-shop fqcart-link-div-shop-custom">%s. <a class="rfqcart-link-shop rfqcart-link-shop-custom" href="%s">%s</a></div>',
+            esc_html($rfq_cart_reminder),
+            esc_url($link_to_rfq_page),
+            esc_html($view_your_cart_text)
         );
 
         ?>
@@ -1277,25 +1309,43 @@ if (!class_exists('gpls_woo_rfq_functions')) {
     function gpls_rfq_remove_fav_cart_item()
     {
         if (isset($_REQUEST['gpls_woo_fav_nonce'])
-            && wp_verify_nonce(sanitize_key(wp_unslash($_REQUEST['gpls_woo_fav_nonce'])), 'gpls_woo_rfq_handle_rfq_fav_cart_nonce')
+            // && wp_verify_nonce(sanitize_key(wp_unslash($_REQUEST['gpls_woo_fav_nonce'])), 'gpls_woo_rfq_handle_rfq_fav_cart_nonce')
+            && is_string($_REQUEST['gpls_woo_fav_nonce'])
+            && wp_verify_nonce(sanitize_key(wp_unslash($_REQUEST['gpls_woo_fav_nonce'])), gpls_woo_rfq_favorites_nonce_action('gpls_woo_rfq_handle_rfq_fav_cart_nonce'))
             && isset($_REQUEST['remove_fav_item']) && isset($_REQUEST['man-deleted'])) {
 
+            // RFQ-SEC-04 Favorite removal accepts an unchecked array key.
+            // Malformed IDs can interrupt the request or select an unintended favorite.
+            // if (is_user_logged_in()) {
+            // np_delete_fav_rec_by_user_id_product_id(get_current_user_id(),$_REQUEST['man-deleted']);
+            //
+            // }
+            // else {
+            //
+            // $gpls_woo_fav_cart = gpls_woo_rfq_get_item('gpls_woo_fav_array');
+            // if (($gpls_woo_fav_cart != false)) {
+            // unset($gpls_woo_fav_cart[$_REQUEST['man-deleted']]);
+            // }
+            //
+            // if (!is_user_logged_in()) {
+            // gpls_woo_rfq_cart_set('gpls_woo_fav_array', $gpls_woo_fav_cart);
+            // }
+            // }
+            // Suggested fix - Validate a positive integer ID before removing a favorite.
+            $product_id = filter_var($_REQUEST['man-deleted'], FILTER_VALIDATE_INT, array('options' => array('min_range' => 1)));
+            if (!$product_id) {
+                return;
+            }
+
             if (is_user_logged_in()) {
-                 np_delete_fav_rec_by_user_id_product_id(get_current_user_id(),$_REQUEST['man-deleted']);
-
-            }
-            else {
-
-                $gpls_woo_fav_cart = gpls_woo_rfq_get_item('gpls_woo_fav_array');
-                if (($gpls_woo_fav_cart != false)) {
-                    unset($gpls_woo_fav_cart[$_REQUEST['man-deleted']]);
-                }
-
-                if (!is_user_logged_in()) {
-                    gpls_woo_rfq_cart_set('gpls_woo_fav_array', $gpls_woo_fav_cart);
+                np_delete_fav_rec_by_user_id_product_id(get_current_user_id(), $product_id);
+            } else {
+                $favorites = gpls_woo_rfq_get_item('gpls_woo_fav_array');
+                if (is_array($favorites)) {
+                    unset($favorites[$product_id]);
+                    gpls_woo_rfq_cart_set('gpls_woo_fav_array', $favorites);
                 }
             }
-
 
         }
 
@@ -1307,15 +1357,27 @@ if (!class_exists('gpls_woo_rfq_functions')) {
 
 
         if (isset($_REQUEST['single_fav_id']) && isset($_REQUEST['_wpnonce'])
-            && wp_verify_nonce(sanitize_key(wp_unslash($_REQUEST['_wpnonce'])), 'fav_id_nonce')
+            // && wp_verify_nonce(sanitize_key(wp_unslash($_REQUEST['_wpnonce'])), 'fav_id_nonce')
+            && is_string($_REQUEST['_wpnonce'])
+            && wp_verify_nonce(sanitize_key(wp_unslash($_REQUEST['_wpnonce'])), gpls_woo_rfq_favorites_nonce_action('fav_id_nonce'))
             && isset($_REQUEST['single_fav_id'])) {
 
-            $product_id = $_REQUEST['product_id'];
-
-            if (!is_user_logged_in()) {
-
-                $gpls_woo_fav_array = gpls_woo_rfq_get_item('gpls_woo_fav_array');
+            // RFQ-SEC-03 Invalid product input can interrupt favorite writes.
+            // The raw request value was used as an array key and the product lookup was dereferenced unchecked.
+            // $product_id = $_REQUEST['product_id'];
+            //
+            // if (!is_user_logged_in()) {
+            //
+            // $gpls_woo_fav_array = gpls_woo_rfq_get_item('gpls_woo_fav_array');
+            // }
+            // Suggested fix - Validate a positive integer ID and load a public product before mutating favorites.
+            $product_id = filter_var($_REQUEST['product_id'] ?? null, FILTER_VALIDATE_INT, array('options' => array('min_range' => 1)));
+            $product = $product_id ? wc_get_product($product_id) : false;
+            if (!$product || 'publish' !== $product->get_status()) {
+                return;
             }
+
+            $gpls_woo_fav_array = is_user_logged_in() ? array() : gpls_woo_rfq_get_item('gpls_woo_fav_array');
 
             if (!$gpls_woo_fav_array) {
 
@@ -1341,7 +1403,8 @@ if (!class_exists('gpls_woo_rfq_functions')) {
                 }else{
                     $last=$user->user_lastname;
                 }
-                $product=wc_get_product($product_id);
+                // Product was validated before changing the favorites list.
+                // $product=wc_get_product($product_id);
                 $image_id = $product->get_image_id();
                 $product_image = wp_get_attachment_image_url( $image_id, 'thumbnail' );
                 $image_url = wp_get_attachment_image_url( $image_id, 'thumbnail' );
@@ -1640,7 +1703,10 @@ if (!class_exists('gpls_woo_rfq_functions')) {
                     $comment_type = 'order_note';
                     $comment_parent = 0;
                     $comment_approved = 1;
-                    $commentdata = apply_filters('woocommerce_new_order_note_data', compact('comment_post_ID', 'comment_author', 'comment_author_email', 'comment_author_url', 'comment_content', 'comment_agent', 'comment_type', 'comment_parent', 'comment_approved'), array('order_id' => $order->get_id(), 'is_customer_note' => 1));
+                    $commentdata = apply_filters('woocommerce_new_order_note_data', compact('comment_post_ID',
+                        'comment_author', 'comment_author_email', 'comment_author_url', 'comment_content',
+                        'comment_agent', 'comment_type', 'comment_parent', 'comment_approved'),
+                        array('order_id' => $order->get_id(), 'is_customer_note' => 1));
 
                     $comment_id = wp_insert_comment($commentdata);
 
@@ -1847,8 +1913,10 @@ if (!class_exists('gpls_woo_rfq_functions')) {
 
                 $customer_id = apply_filters('woocommerce_checkout_customer_id', get_current_user_id());
 
+
                 if (!is_user_logged_in() && (isset($_POST['rfq_createaccount']) ||
                         get_option('rfq_cart_sc_section_rfq_page_create_accounts', "yes") != "no")) {
+
 
                     $rfq_email_customer = sanitize_text_field(wp_unslash($_POST['rfq_email_customer']));
                     if (isset($rfq_email_customer)) {
