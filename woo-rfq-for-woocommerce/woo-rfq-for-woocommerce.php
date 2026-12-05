@@ -2,7 +2,7 @@
 /**
  * Plugin Name: NP Quote Request for WooCommerce
  * Description: NP Quote Request for WooCommerce enables your customers to easily submit a quote request to your WooCommerce store. It is very flexible and can be used in a variety of store settings. NP Quote Request for WooCommerce enables you to generate leads and engage with your customers!
- * Version: 2.4.19
+ * Version: 2.4.20
  * Contributors: Neah Plugins,gplsaver
  * Author: Neah Plugins
  * Author URI: https://www.neahplugins.com/
@@ -263,9 +263,9 @@ function gpls_woo_rfq_bootstrap()
     require_once(gpls_woo_rfq_DIR . 'includes/classes/gpls_woo_rfq_functions.php');
     require_once(gpls_woo_rfq_DIR . 'woo-rfq-includes/woo-rfq-functions.php');
 
-    if (!is_admin() && rfqtk_first_main()) {
-        return;
-    }
+      if (!is_admin() && rfqtk_first_main()) {
+         return;
+     }
 
     add_action('plugins_loaded', 'GPLS_WOO_RFQ_Main', 400);
     GPLS_WOO_RFQ::init();
@@ -759,7 +759,7 @@ class GPLS_WOO_RFQ
         $status_label = get_option('settings_gpls_woo_rfq_quote_request_label', 'Quote Request');
         // Potential stored XSS: older WooCommerce templates render this saved status label as HTML.
         // $status_label = __($status_label, 'rfqtk');
-        // Fix: sanitize the translated label as plain text before WooCommerce receives it.
+        //      sanitize the translated label as plain text before WooCommerce receives it.
         $status_label = is_string($status_label) ? sanitize_text_field(__($status_label, 'rfqtk')) : '';
 
         if ($status_label == '') {
@@ -953,7 +953,7 @@ class GPLS_WOO_RFQ
                         // if ($custom_extra_css != '') {
                         //     wp_add_inline_style('url_gpls_wh_css', $custom_extra_css);
                         // }
-                        // Fix: enqueue the CSS only if it cannot close the style element.
+                        //      enqueue the CSS only if it cannot close the style element.
                         $this->enqueue_custom_quote_css(get_option('rfq_cart_hide_quote_extra_css', ''));
 
                         if ($GLOBALS["gpls_woo_rfq_checkout_option"] == "rfq"
@@ -1106,7 +1106,7 @@ class GPLS_WOO_RFQ
                                 // if ($custom_extra_css != '') {
                                 //     wp_add_inline_style('url_gpls_wh_css', $custom_extra_css);
                                 // }
-                                // Fix: enqueue the CSS only if it cannot close the style element.
+                                //      enqueue the CSS only if it cannot close the style element.
                                 $this->enqueue_custom_quote_css(get_option('rfq_cart_hide_quote_extra_css', ''));
                                 if ($GLOBALS["gpls_woo_rfq_checkout_option"] == "rfq"
                                         && get_option('settings_gpls_woo_rfq_hide_visitor_add_to_quote_cart', 'no') == 'yes' &&
@@ -1163,7 +1163,7 @@ class GPLS_WOO_RFQ
                                 // if ($custom_extra_css != '') {
                                 //     wp_add_inline_style('url_gpls_wh_css', $custom_extra_css);
                                 // }
-                                // Fix: enqueue the CSS only if it cannot close the style element.
+                                //      enqueue the CSS only if it cannot close the style element.
                                 $this->enqueue_custom_quote_css(get_option('rfq_cart_hide_quote_extra_css', ''));
                                 $gpls_woo_rfq_url_wh = plugin_dir_url(WP_PLUGIN_DIR . '/rfqtk/rfqtk.php');
                                 $gpls_woo_rfq_url_wh_css = $gpls_woo_rfq_url_wh . 'assets/css/gpls_wh_rfqtk.css';
@@ -1326,7 +1326,7 @@ class GPLS_WOO_RFQ
                                 // if ($custom_extra_css != '') {
                                 //     wp_add_inline_style('url_gpls_wh_css', $custom_extra_css);
                                 // }
-                                // Fix: enqueue the CSS only if it cannot close the style element.
+                                //      enqueue the CSS only if it cannot close the style element.
                                 $this->enqueue_custom_quote_css(get_option('rfq_cart_hide_quote_extra_css', ''));
 
                                 if ($GLOBALS["gpls_woo_rfq_checkout_option"] == "rfq" && get_option('settings_gpls_woo_rfq_hide_visitor_add_to_quote_cart', 'no') == 'yes' &&
@@ -1366,7 +1366,7 @@ class GPLS_WOO_RFQ
                                 // if ($custom_extra_css != '') {
                                 //     wp_add_inline_style('url_gpls_wh_css', $custom_extra_css);
                                 // }
-                                // Fix: enqueue the CSS only if it cannot close the style element.
+                                //      enqueue the CSS only if it cannot close the style element.
                                 $this->enqueue_custom_quote_css(get_option('rfq_cart_hide_quote_extra_css', ''));
                                 if ($GLOBALS["gpls_woo_rfq_checkout_option"] == "rfq" && get_option('settings_gpls_woo_rfq_hide_visitor_add_to_quote_cart', 'no') == 'yes' &&
                                     function_exists('wp_get_current_user') && !wp_get_current_user()->exists()
@@ -1771,7 +1771,7 @@ jQuery( '.wc-item-meta-label' ).attr('style','visibility: collapse');
         //     GPLS_WOO_RFQ_activation();
         //     update_option('settings_gpls_notable_fix22w54e', 'yes');
         // }
-        // Fix: record completion only after successful schema verification.
+        //      record completion only after successful schema verification.
         if ($table_fixed == 'no' && GPLS_WOO_RFQ_activation()) {
             update_option('settings_gpls_notable_fix22w54e', 'yes');
         }
@@ -1794,7 +1794,7 @@ function GPLS_WOO_RFQ_activation()
     // SQL schema issue: an unset collation or charset produced an incomplete clause.
     // $wpdb_collate = $wpdb->collate;
     // $charset = $wpdb->charset;
-    // Fix: let WordPress omit unavailable charset or collation settings.
+    //      let WordPress omit unavailable charset or collation settings.
     $charset_collate = $wpdb->get_charset_collate();
 
     // SQL schema issue (sessions): dbDelta() reads IF as the table name.
@@ -1812,7 +1812,7 @@ function GPLS_WOO_RFQ_activation()
      UNIQUE KEY `option_name` (`option_name`)
    )  CHARSET={$charset} COLLATE={$wpdb_collate};";
     */
-    // Fix: pass the actual table name and use NULL for an unset updated timestamp in new columns.
+    //      pass the actual table name and use NULL for an unset updated timestamp in new columns.
     $sessions_schema = "CREATE TABLE {$wpdb->base_prefix}npxyz2021_sessions (
         `option_id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
         `option_name` varchar(191) NOT NULL,
@@ -1846,7 +1846,7 @@ function GPLS_WOO_RFQ_activation()
   UNIQUE KEY `user_id_product_id` (`user_id`,`product_id`)
    )  CHARSET={$charset} COLLATE={$wpdb_collate};";
     */
-    // Fix: pass the actual table name and use NULL for an unset updated timestamp in new columns.
+    //      pass the actual table name and use NULL for an unset updated timestamp in new columns.
     $favorites_schema = "CREATE TABLE {$wpdb->base_prefix}npxyzfavs (
         `fav_id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
         `user_id` bigint(20) NOT NULL,
@@ -1868,7 +1868,7 @@ function GPLS_WOO_RFQ_activation()
     // SQL schema issue: dbDelta() reports proposed changes even if execution fails.
     // dbDelta($str); // Sessions.
     // dbDelta($str); // Favorites.
-    // Fix: run both statements and verify that dbDelta() detects no pending changes.
+    //      run both statements and verify that dbDelta() detects no pending changes.
     $schema = array($sessions_schema, $favorites_schema);
     dbDelta($schema);
     return empty(dbDelta($schema, false));
@@ -1884,7 +1884,7 @@ function gpls_woo_rfq_maybe_upgrade_schema()
     //     GPLS_WOO_RFQ_activation();
     //     update_option('settings_gpls_fix_faves', 'yes');
     // }
-    // Fix: verify both tables before marking this schema version complete.
+    //      verify both tables before marking this schema version complete.
     $table_fixed = get_option('settings_gpls_fix_faves_schema_2', 'no');
     if ($table_fixed == 'no' && GPLS_WOO_RFQ_activation()) {
         update_option('settings_gpls_fix_faves_schema_2', 'yes');

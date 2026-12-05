@@ -2,9 +2,13 @@
 /**
  * Subscription information template
  *
- * @author  Brent Shepherd / Chuck Mac
- * @package WooCommerce_Subscriptions/Templates/Emails
+ * This template can be overridden by copying it to yourtheme/woocommerce/emails/plain/subscription-info.php.
+ *
+ * @author NeahPlugins
  * @version 1.0.0 - Migrated from WooCommerce Subscriptions v3.0.4
+ *
+ * Originally authored by Brent Shepherd / Chuck Mac.
+ * @package WooCommerce_Subscriptions/Templates/Emails
  */
 // phpcs:ignoreFile
 if ( ! defined( 'ABSPATH' ) ) {

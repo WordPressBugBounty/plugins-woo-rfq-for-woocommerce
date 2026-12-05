@@ -171,13 +171,13 @@ function RFQTK_php_session_reset()
 
         //custom table no wrappers or caching avaialable or needed
         // phpcs:disable WordPress.DB.DirectDatabaseQuery
-        // RFQ-SQL-11 Unscoped session expiration cleanup.
+        //      11 Unscoped session expiration cleanup.
         // SQL applies the session-type check only to empty rows, so the query can delete
         // expired rows owned by the other session handler in the shared table.
         // Original code:
         // $count = $wpdb->query($wpdb->prepare("delete FROM {$wpdb->base_prefix}npxyz2021_sessions
         //   WHERE  misc_value = %s and  option_value = %s or  expiration <= %s LIMIT %d ",'phpsid','a:0:{}',time(),$limit)); //db call ok
-        // Suggested fix - Apply the session type to both conditions and bind expiration as an integer.
+        //      Apply the session type to both conditions and bind expiration as an integer.
         $count = $wpdb->query($wpdb->prepare("delete FROM {$wpdb->base_prefix}npxyz2021_sessions
           WHERE  misc_value = %s AND (option_value = %s OR expiration <= %d) LIMIT %d ",'phpsid','a:0:{}',time(),$limit)); //db call ok
 // phpcs:enable  WordPress.DB.DirectDatabaseQuery
@@ -232,13 +232,13 @@ function RFQTK_php_session_cleanup_all()
             //   WordPress.DB.DirectDatabaseQuery
             //custom table no wrappers or caching avaialable or needed
             // phpcs:disable WordPress.DB.DirectDatabaseQuery
-            // RFQ-SQL-12 Unscoped session expiration cleanup.
+            //      12 Unscoped session expiration cleanup.
             // SQL applies the session-type check only to empty rows, so the query can delete
             // expired rows owned by the other session handler in the shared table.
             // Original code:
             // $count = $wpdb->query($wpdb->prepare("delete FROM {$wpdb->base_prefix}npxyz2021_sessions
             //           WHERE  misc_value = %s and  option_value = %s or  expiration <= %s LIMIT %d ",'phpsid','a:0:{}',time(),$limit)); //db call ok
-            // Suggested fix - Apply the session type to both conditions and bind expiration as an integer.
+            //      Apply the session type to both conditions and bind expiration as an integer.
             $count = $wpdb->query($wpdb->prepare("delete FROM {$wpdb->base_prefix}npxyz2021_sessions
           WHERE  misc_value = %s AND (option_value = %s OR expiration <= %d) LIMIT %d ",'phpsid','a:0:{}',time(),$limit)); //db call ok
 // phpcs:enable  WordPress.DB.DirectDatabaseQuery

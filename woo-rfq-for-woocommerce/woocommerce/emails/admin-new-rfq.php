@@ -3,7 +3,8 @@
  * Admin new RFQ email
  *
  * This template can be overridden by copying it to yourtheme/woocommerce/emails/admin-new-rfq.php.
-
+ *
+ * @author NeahPlugins
  * @version 1
  */
 // phpcs:ignoreFile
@@ -25,7 +26,7 @@ $show_image=apply_filters('rfqtk_email_show_image',$show_image,$email);
 ?>
 <?php do_action('woocommerce_email_header', $email_heading, $email); ?>
 
-    <p><?php  /* translators: %s: customer */ /* RFQ-XSS-23 Billing name in HTML email.
+    <p><?php  /* translators: %s: customer */ /*      23 Billing name in HTML email.
      * The template inserts the order's persisted billing name as HTML. Standard checkout
      * sanitizes names, but order imports and integrations can pass other stored values.
      * The plain-text path also constructs HTML before conversion.
@@ -122,10 +123,10 @@ $show_image=apply_filters('rfqtk_email_show_image',$show_image,$email);
 
 <?php
 if ($additional_content) {
-    // RFQ-XSS-32 Additional email content.
+    //      32 Additional email content.
     // Saved email content reaches the HTML template after formatting without an HTML allowlist.
     // echo (wpautop(wptexturize($additional_content)));
-    // Suggested fix - Apply wp_kses_post() after formatting to retain supported markup.
+    //      Apply wp_kses_post() after formatting to retain supported markup.
     echo wp_kses_post(wpautop(wptexturize($additional_content)));
 }
 ?>

@@ -3,7 +3,8 @@
  * View RFQ list link on the single product page
  *
  * This template can be overridden by copying it to yourtheme/woocommerce/woo-rfq/add-to-quote-single.php.
- * @author  Neah Plugins
+ *
+ * @author NeahPlugins
  * @version 2
  */
 // phpcs:ignoreFile
@@ -39,10 +40,10 @@ if(is_plugin_active('rfqtk/rfqtk.php')) {
 
 if (($in_rfq == true) && isset($link_to_rfq_page)) {
 
-    // RFQ-XSS-30 Visible single-product quote link.
+    //      30 Visible single-product quote link.
     // The saved quote-page URL and View List wording reach an href and HTML text without escaping.
     // $view_rfq_cart_button = "<a class='rfqcart-link-single' style='text-align: center' href='" . $link_to_rfq_page . "'>" . $view_your_cart_text . "</a>";
-    // Suggested fix - Escape the destination with esc_url() and the wording with esc_html().
+    //      Escape the destination with esc_url() and the wording with esc_html().
     $view_rfq_cart_button = "<a class='rfqcart-link-single' style='text-align: center' href='" . esc_url($link_to_rfq_page) . "'>" . esc_html($view_your_cart_text) . "</a>";
 
     $view_rfq_cart_button = apply_filters('gpls_woo_rfq_view_rfq_cart_button', $view_rfq_cart_button, $in_rfq, $rfq_check, $normal_check, $rfq_enable, $product);
@@ -50,10 +51,10 @@ if (($in_rfq == true) && isset($link_to_rfq_page)) {
     echo ($view_rfq_cart_button);
 
 } else {
-    // RFQ-XSS-31 Hidden single-product quote link.
+    //      31 Hidden single-product quote link.
     // The saved quote-page URL and View List wording reach an href and HTML text without escaping.
     // $view_rfq_cart_button = "<a class='rfqcart-link' style='display:none !important;text-align: center' href='" . $link_to_rfq_page . "'>" . $view_your_cart_text . "</a>";
-    // Suggested fix - Escape the destination with esc_url() and the wording with esc_html().
+    //      Escape the destination with esc_url() and the wording with esc_html().
     $view_rfq_cart_button = "<a class='rfqcart-link' style='display:none !important;text-align: center' href='" . esc_url($link_to_rfq_page) . "'>" . esc_html($view_your_cart_text) . "</a>";
 
     $view_rfq_cart_button = apply_filters('gpls_woo_rfq_view_rfq_cart_button', $view_rfq_cart_button, $in_rfq, $rfq_check, $normal_check, $rfq_enable, $product);
@@ -63,7 +64,7 @@ if (($in_rfq == true) && isset($link_to_rfq_page)) {
 
 echo '<div style="clear:both;margin-bottom:10px"></div>';
 //
-// RFQ-XSS-55 Single-product quote button event attributes.
+//      55 Single-product quote button event attributes.
 // The styling filter can supply values that are inserted as raw JavaScript event handlers.
 // Original code:
 // $single_add_to_cart_button = "
@@ -75,7 +76,7 @@ echo '<div style="clear:both;margin-bottom:10px"></div>';
 //               value='" . $product->get_id() . "'>" . esc_html($request_quote) . "</button>
 //                 <input type='hidden' value='-1' name='rfq_product_id' id='rfq_product_id'/>
 //                 <input type='hidden'  name='rfq_single_product' id='rfq_product_id'/>";
-// Suggested fix - Use the existing CSS hover styling and omit dynamic event attributes.
+//      Use the existing CSS hover styling and omit dynamic event attributes.
 $single_add_to_cart_button = "
                 <button type='submit' name='add-to-cart'
                         class='single_add_to_cart_button button alt gpls_rfq_set gpls_rfq_css'

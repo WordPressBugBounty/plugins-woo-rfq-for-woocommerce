@@ -91,7 +91,7 @@ final class RFQTK_WP_Session extends RFQTK_Recursive_ArrayAccess
         // error_reporting(0);
 //change list
 
-        // RFQ-SEC-01 Session cookies accept client-controlled identity and expiration.
+        //      01 Session cookies accept client-controlled identity and expiration.
         // The old reader trusted the cookie's session ID and timestamps before accessing server-side data.
         // if (isset($_COOKIE[RFQTK_WP_SESSION_COOKIE])) {
         //
@@ -129,7 +129,7 @@ final class RFQTK_WP_Session extends RFQTK_Recursive_ArrayAccess
         // $this->set_cookie();
         // $this->set_expiration();
         // }
-        // Suggested fix - Verify a server signature and reject expired or malformed cookies before lookup.
+        //      Verify a server signature and reject expired or malformed cookies before lookup.
         $cookie = $_COOKIE[RFQTK_WP_SESSION_COOKIE] ?? '';
         $parts = is_string($cookie) ? explode('||', wp_unslash($cookie)) : array();
         if (count($parts) === 4
@@ -356,7 +356,7 @@ final class RFQTK_WP_Session extends RFQTK_Recursive_ArrayAccess
 
         //$serialized_value = maybe_serialize( $value );
         $serialized_value = maybe_serialize($value);
-        // RFQ-SQL-13 New RFQ rows use a serialized session as their type marker.
+        //      13 New RFQ rows use a serialized session as their type marker.
         // The first insert stores the data again in misc_value. A later write sets the
         // RFQ marker, so rows written only once can escape marker-based cleanup.
         // $serialized_container = maybe_serialize($this->container);
@@ -440,7 +440,7 @@ final class RFQTK_WP_Session extends RFQTK_Recursive_ArrayAccess
         //custom table no wrappers or caching avaialable or needed
         //db call ok; no-cache ok
         //   WordPress.DB.DirectDatabaseQuery
-        // RFQ-SQL-06 Session read repeats the same query.
+        //      06 Session read repeats the same query.
         // The method executes an identical SELECT twice and discards the first result. This
         // doubles the database work and lets a concurrent write change the returned value
         // between reads.

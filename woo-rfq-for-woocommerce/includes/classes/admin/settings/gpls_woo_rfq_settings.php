@@ -36,11 +36,11 @@ if (!class_exists('GPLS_Woo_RFQ_Settings')) {
                     && wp_verify_nonce( sanitize_key(wp_unslash( $_REQUEST['_wpnonce'] )), 'woocommerce-settings' ) ) {
                    // add_action('admin_notices', array($this, 'settings_gpls_woo_rfq_revert_to_classic_notice'));
 
-                    // RFQ-SEC-06 Settings can rewrite pages without checking page edit permissions.
+                    //      06 Settings can rewrite pages without checking page edit permissions.
                     // A WooCommerce settings nonce does not grant permission to edit either target page.
                     // $cart_page_id=get_option( 'woocommerce_cart_page_id' );
                     // $checkout_page_id=get_option( 'woocommerce_checkout_page_id' );
-                    // Suggested fix - Check edit_post for both pages before either update.
+                    //      Check edit_post for both pages before either update.
                     $cart_page_id = absint(get_option('woocommerce_cart_page_id'));
                     $checkout_page_id = absint(get_option('woocommerce_checkout_page_id'));
                     if (!$cart_page_id || !$checkout_page_id) {

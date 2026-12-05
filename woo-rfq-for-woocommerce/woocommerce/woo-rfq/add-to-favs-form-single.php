@@ -3,7 +3,8 @@
  * Add to favorites form on the single product page
  *
  * This template can be overridden by copying it to yourtheme/woocommerce/woo-rfq/add-to-favs-form-single.php.
- * @author  Neah Plugins
+ *
+ * @author NeahPlugins
  * @version 1
  */
 // phpcs:ignoreFile

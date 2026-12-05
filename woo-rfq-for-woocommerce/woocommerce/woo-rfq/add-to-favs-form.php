@@ -3,7 +3,8 @@
  * Add to favorites form
  *
  * This template can be overridden by copying it to yourtheme/woocommerce/woo-rfq/add-to-favs-form.php.
- * @author  Neah Plugins
+ *
+ * @author NeahPlugins
  * @version 1
  */
 // phpcs:ignoreFile

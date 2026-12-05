@@ -4,8 +4,9 @@
 /**
  * Customer note email
  *
- * This template can be overridden by copying it to yourtheme/woocommerce/emails/customer-note.php.
+ * This template can be overridden by copying it to yourtheme/woocommerce/emails/plain/customer-note.php.
  *
+ * @author NeahPlugins
  * @version 1
  */
 
@@ -32,10 +33,10 @@ if ($show_prices == false) {
  */
 
 do_action('woocommerce_email_header', $email_heading, $email);
-// RFQ-XSS-43 Email introduction markup.
+//      43 Email introduction markup.
 // Saved email wording can supply unsafe markup to the HTML template.
 // if ($content_intro != "") echo '<p>' . ($content_intro) . '</p>';
-// Suggested fix - Allow safe post HTML with wp_kses_post() and handle callers that omit the intro.
+//      Allow safe post HTML with wp_kses_post() and handle callers that omit the intro.
 if (isset($content_intro) && '' !== $content_intro) {
     echo '<p>' . wp_kses_post($content_intro) . '</p>';
 }
@@ -45,7 +46,7 @@ if (isset($content_intro) && '' !== $content_intro) {
 
     <p><?php printf((__("Hello, a note has just been added to your order:", 'woo-rfq-for-woocommerce'))); ?></p>
 
-    <blockquote><?php /* RFQ-XSS-28 Stored customer-facing order note in plain-text email conversion.
+    <blockquote><?php /*      28 Stored customer-facing order note in plain-text email conversion.
      * The notification template renders the stored order note as HTML. Typography and
      * paragraph formatting do not filter stored markup supplied by an integration or
      * imported data.
@@ -160,10 +161,10 @@ do_action('woocommerce_email_customer_details', $order, $sent_to_admin, $plain_t
 
 
 if ( $additional_content ) {
-    // RFQ-XSS-44 Additional email content.
+    //      44 Additional email content.
     // Saved email content reaches the HTML template after formatting without an HTML allowlist.
     // echo ( wpautop( wptexturize( $additional_content ) ) );
-    // Suggested fix - Apply wp_kses_post() after formatting to retain supported markup.
+    //      Apply wp_kses_post() after formatting to retain supported markup.
     echo wp_kses_post(wpautop(wptexturize($additional_content)));
 }
 

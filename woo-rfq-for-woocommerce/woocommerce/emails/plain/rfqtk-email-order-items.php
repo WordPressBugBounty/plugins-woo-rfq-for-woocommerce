@@ -2,8 +2,9 @@
 /**
  * Email Order Items
  *
- * This template can be overridden by copying it to yourtheme/woocommerce/emails/rfqtk-email-order-items.php.
+ * This template can be overridden by copying it to yourtheme/woocommerce/emails/plain/rfqtk-email-order-items.php.
  *
+ * @author NeahPlugins
  * @version 1
  */
 // phpcs:ignoreFile
@@ -57,18 +58,18 @@ foreach ($items as $item_id => $item) :
                 }
 
                 // Product name
-                // RFQ-XSS-49 Email order-item name.
+                //      49 Email order-item name.
                 // The saved item name and filter result are interpreted as HTML.
                 // echo (apply_filters('woocommerce_order_item_name', $item->get_name(), $item, false));
-                // Suggested fix - Apply wp_kses_post() after the filter to retain supported markup.
+                //      Apply wp_kses_post() after the filter to retain supported markup.
                 echo wp_kses_post(apply_filters('woocommerce_order_item_name', $item->get_name(), $item, false));
 
                 // SKU
                 if ($show_sku && is_object($product) && $product->get_sku()) {
-                    // RFQ-XSS-50 Email product SKU.
+                    //      50 Email product SKU.
                     // The saved product SKU is printed as HTML text without escaping.
                     // echo ' (#' . ($product->get_sku()) . ')';
-                    // Suggested fix - Escape the SKU with esc_html().
+                    //      Escape the SKU with esc_html().
                     echo ' (#' . esc_html($product->get_sku()) . ')';
                 }
 
@@ -107,10 +108,10 @@ foreach ($items as $item_id => $item) :
                 style="text-align:<?php echo ($text_align); ?>;
                         vertical-align:middle; border: 1px solid #eee; font-family: 'Helvetica Neue', Helvetica, Roboto, Arial, sans-serif;">
                 <?php /*
-                 * Stored-XSS review - Potential stored HTML injection. The saved product purchase
+                 *                . The saved product purchase
                  * note is expanded through shortcodes after WooCommerce sanitizes the note.
                  * Shortcode output reaches the email without an HTML allowlist.
-                 */ /* RFQ-XSS-26 Product purchase-note markup in plain-text email conversion.
+                 */ /*      26 Product purchase-note markup in plain-text email conversion.
                   * A stored product purchase note is processed through shortcodes, which can return
                   * HTML after the note's save-time restrictions. The template emits that final HTML
                   * without filtering.
@@ -119,7 +120,7 @@ foreach ($items as $item_id => $item) :
                   * echo (wpautop(do_shortcode(($purchase_note))));
                   */
                  echo wp_kses_post(wpautop(do_shortcode($purchase_note))); /*
-                 * Suggested fix - Apply wp_kses_post() after shortcode expansion and wpautop(),
+                 *      Apply wp_kses_post() after shortcode expansion and wpautop(),
                  * before rendering or converting the email to plain text.
                  */ ?></td>
         </tr>

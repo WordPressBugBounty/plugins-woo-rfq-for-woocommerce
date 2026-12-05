@@ -6,7 +6,7 @@ Requires at least: 6.3
 Tested up to: 7.1.5
 Requires PHP: 7.4
 WC tested up to: 11.3.1
-Stable tag: 2.4.19
+Stable tag: 2.4.20
 License: GPLv2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -210,12 +210,12 @@ Automatic / manual the same way as installing
 16. single-product.png
 
 == Changelog ==
-= 2.4.19 12/3/2026 =
+= 2.4.20 12/5/2026 =
 multiple security fixes
-added a bootstrap section to avoid possible undefined function error
 
 == Upgrade Notice ==
-= 2.4.19 12/3/2026 =
+= 2.4.20 12/5/2026 =
+multiple security fixes
 
 
 

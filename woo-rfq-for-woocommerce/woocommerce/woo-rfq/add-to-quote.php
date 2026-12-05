@@ -3,7 +3,8 @@
  * Add to quote form
  *
  * This template can be overridden by copying it to yourtheme/woocommerce/woo-rfq/add-to-quote.php.
- * @author  Neah Plugins
+ *
+ * @author NeahPlugins
  * @version 2
  */
 // phpcs:ignoreFile

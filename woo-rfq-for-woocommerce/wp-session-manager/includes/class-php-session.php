@@ -107,10 +107,10 @@ class RFQTK_PHP_Session extends RFQTK_Recursive_ArrayAccess
              //   ini_set('session.use_cookies', 'true');
              //   ini_set('session.gc_maxlifetime', $this->expires);
 
-                // RFQ-SEC-07 Native PHP sessions inherit permissive cookie and ID defaults.
+                //      07 Native PHP sessions inherit permissive cookie and ID defaults.
                 // Starting with host defaults can accept an uninitialized session ID or expose the cookie to JavaScript.
                 // session_start();
-                // Suggested fix - Enable strict ID validation and serve the session ID in a protected cookie only.
+                //      Enable strict ID validation and serve the session ID in a protected cookie only.
                 session_start(array(
                     'use_strict_mode' => 1,
                     'use_only_cookies' => 1,
@@ -401,13 +401,13 @@ class RFQTK_PHP_Session extends RFQTK_Recursive_ArrayAccess
 
             //custom table no wrappers or caching avaialable or needed
             // phpcs:disable WordPress.DB.DirectDatabaseQuery
-            // RFQ-SQL-10 Unscoped session expiration cleanup.
+            //      10 Unscoped session expiration cleanup.
             // SQL applies the session-type check only to empty rows, so the query can delete
             // expired rows owned by the other session handler in the shared table.
             // Original code:
             // $result = $wpdb->query($wpdb->prepare("delete FROM {$wpdb->base_prefix}npxyz2021_sessions
             //           WHERE  misc_value = %s and  option_value = %s or  expiration <= %s LIMIT %d  ",'phpsid','a:0:{}',time(),$limit)); //db call ok
-            // Suggested fix - Apply the session type to both conditions and bind expiration as an integer.
+            //      Apply the session type to both conditions and bind expiration as an integer.
             $result = $wpdb->query($wpdb->prepare("delete FROM {$wpdb->base_prefix}npxyz2021_sessions
           WHERE  misc_value = %s AND (option_value = %s OR expiration <= %d) LIMIT %d  ",'phpsid','a:0:{}',time(),$limit)); //db call ok
 // phpcs:enable  WordPress.DB.DirectDatabaseQuery

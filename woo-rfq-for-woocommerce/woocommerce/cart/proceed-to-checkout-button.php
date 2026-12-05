@@ -2,13 +2,15 @@
 /**
  * Proceed to checkout button
  *
- * Contains the markup for the proceed to checkout button on the cart.
- *
  * This template can be overridden by copying it to yourtheme/woocommerce/cart/proceed-to-checkout-button.php.
  *
- * @author  Neah Plugins
- * @author  WooThemes
+ * @author NeahPlugins
  * @version 1
+ *
+ * Contains the markup for the proceed to checkout button on the cart.
+ *
+ *
+ * Originally authored by WooThemes.
  */
 
 if (!defined('ABSPATH')) {

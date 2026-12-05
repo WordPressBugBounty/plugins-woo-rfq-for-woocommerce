@@ -4,6 +4,7 @@
  *
  * This template can be overridden by copying it to yourtheme/woocommerce/woo-rfq/account_password.php.
  *
+ * @author NeahPlugins
  * @version 1
  */
 

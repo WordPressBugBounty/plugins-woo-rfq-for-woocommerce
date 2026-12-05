@@ -1,8 +1,10 @@
 <?php
 /**
  * WOO-RFQ-List
+ *
  * This template can be overridden by copying it to yourtheme/woocommerce/woo-rfq/fav-cart.php.
- * @author  Neah Plugins
+ *
+ * @author NeahPlugins
  * @version 1
  */
 // phpcs:ignoreFile
@@ -95,7 +97,7 @@ if (!$gpls_woo_fav_array) {
 
     <?php do_action('gpls_woo_rfq_before_fav_cart'); ?>
 
-    <form name="rfqfavform" id="rfqform" class="rfqform" action="<?php /* RFQ-XSS-11 Favorites form action.
+    <form name="rfqfavform" id="rfqform" class="rfqform" action="<?php /*      11 Favorites form action.
      * The form prints the saved Favorites URL inside a quoted action attribute. An
      * unsafe scheme or a quote can change how the browser parses or submits this form.
      *
@@ -143,9 +145,12 @@ if (!$gpls_woo_fav_array) {
 
                         // $_product   = $cart_item['data'];
                         //$product_id = $cart_item['data']['id'];
-                        do_action('gpls_before_fav_row',$product_id);
-
-                        if ($_product && $_product->exists()) {
+                        // Existence alone lets old favorites disclose details after product access changes.
+                        // do_action('gpls_before_fav_row',$product_id);
+                        // if ($_product && $_product->exists()) {
+                        //      verify access before displaying the product or running row hooks.
+                        if (gpls_woo_rfq_can_view_product($_product)) {
+                            do_action('gpls_before_fav_row', $product_id);
                             $product_permalink = $_product->get_permalink();
                             $checked = false;
                             $checked = apply_filters('gpls_fav_chb_filter',$checked, $product_id);
@@ -197,7 +202,7 @@ if (!$gpls_woo_fav_array) {
                                 <td class="product-name  cart_td"
                                     data-title="<?php printf((__('Product', 'woo-rfq-for-woocommerce'))); ?>">
                                     <?php
-                                    // RFQ-XSS-53 Cart product names.
+                                    //      53 Cart product names.
                                     // Stored product titles and filtered names reach cart HTML without an allowlist.
                                     // Original code:
                                     // if (!$product_permalink) {
@@ -207,7 +212,7 @@ if (!$gpls_woo_fav_array) {
                                     //     echo(apply_filters('woocommerce_cart_item_name', sprintf('<a href="%s">%s</a>',
                                     //         esc_url($product_permalink), $_product->get_title()), $cart_item, $cart_item_key));
                                     // }
-                                    // Suggested fix - Allow safe HTML on the filtered output to retain links and formatting.
+                                    //      Allow safe HTML on the filtered output to retain links and formatting.
                                     if (!$product_permalink) {
                                         echo wp_kses_post(apply_filters('woocommerce_cart_item_name', $_product->get_title(),
                                                 $cart_item, $cart_item_key)) . '&nbsp;';
@@ -285,9 +290,10 @@ if (!$gpls_woo_fav_array) {
 
                             </tr>
                             <?php
+                            do_action('gpls_after_fav_row', $product_id);
                         }
 
-                        do_action('gpls_after_fav_row',$product_id);
+                        // do_action('gpls_after_fav_row',$product_id);
                     }
                     ?>
 

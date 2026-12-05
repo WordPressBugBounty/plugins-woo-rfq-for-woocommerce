@@ -1,8 +1,10 @@
 <?php
 /**
  * WOO-RFQ-List
+ *
  * This template can be overridden by copying it to yourtheme/woocommerce/woo-rfq/rfq-cart.php.
- * @author  Neah Plugins
+ *
+ * @author NeahPlugins
  * @version 1
  */
 // phpcs:ignoreFile
@@ -71,7 +73,7 @@ $gpls_woo_rfq_cart = gpls_woo_rfq_get_item('gpls_woo_rfq_cart');
 
     <?php do_action('gpls_woo_rfq_before_cart'); ?>
 
-    <form name="rfqform" id="rfqform" class="rfqform" action="<?php /* RFQ-XSS-10 Quote Request form action.
+    <form name="rfqform" id="rfqform" class="rfqform" action="<?php /*      10 Quote Request form action.
      * The form prints the saved Quote Request URL inside a quoted action attribute. An
      * unsafe scheme or a quote can change how the browser parses or submits this form.
      *
@@ -87,7 +89,14 @@ $gpls_woo_rfq_cart = gpls_woo_rfq_get_item('gpls_woo_rfq_cart');
             <input type="hidden" name="global_product_id" id="global_product_id" value="<?php echo  ($global_product_id); ?>" />
         <?php endif; ?>
 
-        <?php $nonce = wp_create_nonce('gpls_woo_rfq_handle_rfq_cart_nonce') ; ?>
+        <?php
+        // The fixed action produced the same form nonce for every guest.
+        // $nonce = wp_create_nonce('gpls_woo_rfq_handle_rfq_cart_nonce');
+        //      Generate the cart form nonce for the current RFQ session.
+        $cart_form_nonce_action = gpls_woo_rfq_cart_form_nonce_action();
+        $nonce = $cart_form_nonce_action !== '' ? wp_create_nonce($cart_form_nonce_action) : '';
+        $remove_form_id = wp_unique_id('gpls-rfq-remove-');
+        ?>
         <div class="woocommerce gpls_woo_rfq_request_page">
 
             <div class="woocommerce gpls_woo_rfq_request_cart">
@@ -131,14 +140,24 @@ $gpls_woo_rfq_cart = gpls_woo_rfq_get_item('gpls_woo_rfq_cart');
                                     if (isset($cart_item['bundled_by'])) {
                                         echo '';
                                     } else {
-                                        $url = esc_url($wc_get_update_url) . "?remove_rfq_item=" . $cart_item_key;
-                                        echo  (apply_filters('woocommerce_cart_item_remove_link', sprintf(
-                                            '<a href="%s" type="submit" class="remove" title="%s" data-product_id="%s" data-product_sku="%s">&times;</a>',
-                                            $url . '&man-deleted=' . $cart_item_key."&gpls_woo_rfq_nonce=".$nonce,
-                                            (__('Remove this item', 'woo-rfq-for-woocommerce')),
+                                        // The remove link changed the cart on a navigation and exposed its nonce in the URL.
+                                        // $url = esc_url($wc_get_update_url) . "?remove_rfq_item=" . $cart_item_key;
+                                        // echo apply_filters('woocommerce_cart_item_remove_link', sprintf(
+                                        //     '<a href="%s" type="submit" class="remove" title="%s" data-product_id="%s" data-product_sku="%s">&times;</a>',
+                                        //     $url . '&man-deleted=' . $cart_item_key . '&gpls_woo_rfq_nonce=' . $nonce,
+                                        //     __('Remove this item', 'woo-rfq-for-woocommerce'),
+                                        //     esc_attr($product_id),
+                                        //     esc_attr($_product->get_sku())
+                                        // ), $cart_item_key);
+                                        //      Submit the item key and nonce in a separate POST without customer information.
+                                        echo apply_filters('woocommerce_cart_item_remove_link', sprintf(
+                                            '<button type="submit" class="remove button" form="%s" name="remove_rfq_item" value="%s" aria-label="%s" data-product_id="%s" data-product_sku="%s">&times;</button>',
+                                            esc_attr($remove_form_id),
+                                            esc_attr($cart_item_key),
+                                            esc_attr__('Remove this item', 'woo-rfq-for-woocommerce'),
                                             esc_attr($product_id),
                                             esc_attr($_product->get_sku())
-                                        ),  ($cart_item_key)));
+                                        ), $cart_item_key);
 
 
                                     }
@@ -161,7 +180,7 @@ $gpls_woo_rfq_cart = gpls_woo_rfq_get_item('gpls_woo_rfq_cart');
 
                                 <td class="product-name  cart_td" data-title="<?php printf(  (__('Product', 'woo-rfq-for-woocommerce'))); ?>">
                                     <?php
-                                    // RFQ-XSS-52 Cart product names.
+                                    //      52 Cart product names.
                                     // Stored product titles and filtered names reach cart HTML without an allowlist.
                                     // Original code:
                                     // if (!$product_permalink) {
@@ -169,7 +188,7 @@ $gpls_woo_rfq_cart = gpls_woo_rfq_get_item('gpls_woo_rfq_cart');
                                     // } else {
                                     //     echo  (apply_filters('woocommerce_cart_item_name', sprintf('<a href="%s">%s</a>', esc_url($product_permalink), $_product->get_title()), $cart_item, $cart_item_key));
                                     // }
-                                    // Suggested fix - Allow safe HTML on the filtered output to retain links and formatting.
+                                    //      Allow safe HTML on the filtered output to retain links and formatting.
                                     if (!$product_permalink) {
                                         echo wp_kses_post(apply_filters('woocommerce_cart_item_name', $_product->get_title(), $cart_item, $cart_item_key)) . '&nbsp;';
                                     } else {
@@ -199,6 +218,9 @@ $gpls_woo_rfq_cart = gpls_woo_rfq_get_item('gpls_woo_rfq_cart');
 
                                     if ($_product->is_sold_individually()) {
                                         $product_quantity = sprintf('1 <input type="hidden" name="cart[%s][qty]" value="1" />', $cart_item_key);
+                                    /*
+                                     * Issue: The bundle and composite branches inserted saved values directly into HTML and attributes.
+                                     * Previous code:
                                     } else if ((isset($cart_item['bundled_by']) && isset($cart_item['bundled_by']))
                                         || (isset($cart_item['bundled_items']) && isset($cart_item['bundled_items']) )
                                     ) {
@@ -207,9 +229,17 @@ $gpls_woo_rfq_cart = gpls_woo_rfq_get_item('gpls_woo_rfq_cart');
                                         || (isset($cart_item['composite_children']) && isset($cart_item['composite_children']) )
                                     ) {
                                         $product_quantity = sprintf("{$cart_item['quantity']} <input type='hidden' name='cart[%s][qty]' value='{$cart_item['quantity']}' />", $cart_item_key);
-                                    }
-
-                                    else {
+                                     *      Escape the display value, form name, and form value independently.
+                                     */
+                                    } elseif (isset($cart_item['bundled_by']) || isset($cart_item['bundled_items'])
+                                        || isset($cart_item['composite_parent']) || isset($cart_item['composite_children'])) {
+                                        $product_quantity = sprintf(
+                                            '%s <input type="hidden" name="%s" value="%s" />',
+                                            esc_html($cart_item['quantity']),
+                                            esc_attr("cart[{$cart_item_key}][qty]"),
+                                            esc_attr($cart_item['quantity'])
+                                        );
+                                    } else {
                                         $product_quantity = woocommerce_quantity_input(array(
                                             'input_name' => "cart[{$cart_item_key}][qty]",
                                             'input_value' => $cart_item['quantity'],
@@ -262,7 +292,7 @@ $gpls_woo_rfq_cart = gpls_woo_rfq_get_item('gpls_woo_rfq_cart');
                                 <?php do_action('gpls_woo_rfq_cart_actions'); ?>
 
                                 <input   type="submit" class="update-rfq-cart button alt gpls-woo-rfq_update-rfq-cart_button"
-                                         id="update_rfq_cart" formnovalidate="formnovalidate" <?php /* RFQ-XSS-21 Update Quote Request button styling.
+                                         id="update_rfq_cart" formnovalidate="formnovalidate" <?php /*      21 Update Quote Request button styling.
                                           * With RFQ Toolkit styling enabled, saved color options are combined into CSS and
                                           * JavaScript and passed through the cart style filter. The template prints the CSS
                                           * raw and emits the generated code as hover handlers.
@@ -276,10 +306,10 @@ $gpls_woo_rfq_cart = gpls_woo_rfq_get_item('gpls_woo_rfq_cart');
 
 
                                          name="update_rfq_cart" value="<?php /*
-                                          * Stored-XSS review - Stored XSS risk. The saved Update Quote Request label is
+                                          *           Stored XSS risk. The saved Update Quote Request label is
                                           * printed inside a quoted value attribute. Settings text sanitization preserves
                                           * quotes.
-                                          */ /* RFQ-XSS-12 Update Quote Request button value.
+                                          */ /*      12 Update Quote Request button value.
                                            * The saved button label is printed inside a quoted value attribute. A quote in the
                                            * label can end the attribute and introduce markup.
                                            *
@@ -287,7 +317,7 @@ $gpls_woo_rfq_cart = gpls_woo_rfq_get_item('gpls_woo_rfq_cart');
                                            * echo  ($confirmation_message);
                                            */
                                           echo esc_attr($confirmation_message); /*
-                                          * Suggested fix - Render $confirmation_message with esc_attr() inside the value
+                                          *      Render $confirmation_message with esc_attr() inside the value
                                           * attribute.
                                           */ ?>"
 
@@ -328,11 +358,11 @@ $gpls_woo_rfq_cart = gpls_woo_rfq_get_item('gpls_woo_rfq_cart');
 
                         ?>
                         <td align="center" colspan="4" class="info_td"  style="text-align: center;">
-                            <h1 class="woo-rfq-customer-info-header"><?php // RFQ-XSS-29 Customer-information heading.
+                            <h1 class="woo-rfq-customer-info-header"><?php //      29 Customer-information heading.
                                 // The saved label was emitted as HTML. The first escaping change dropped the heading text.
                                 // echo ($customer_info_label);
                                 // esc_html($customer_info_label);
-                                // Suggested fix - Print the translated label as escaped HTML text.
+                                //      Print the translated label as escaped HTML text.
                                 echo esc_html($customer_info_label);
                             ?></h1>
                         </td>
@@ -655,7 +685,7 @@ $gpls_woo_rfq_cart = gpls_woo_rfq_get_item('gpls_woo_rfq_cart');
 
                     <tr class="info_tr">
                         <td colspan="2" align="center" class="info_td"  style="text-align: center !important;" >
-                            <input type="hidden" name="gpls_woo_rfq_nonce" value='<?php echo  ($nonce); ?>'>
+                            <input type="hidden" name="gpls_woo_rfq_nonce" value="<?php echo esc_attr($nonce); ?>">
                             <?php
                             $button_text = get_option('rfq_cart_wordings_submit_your_rfq_text', 'Submit Your Request For Quote');
                             $button_text = __($button_text,'woo-rfq-for-woocommerce');
@@ -672,7 +702,7 @@ $gpls_woo_rfq_cart = gpls_woo_rfq_get_item('gpls_woo_rfq_cart');
                             <div class="rfq_proceed-to-checkout" >
                                 <input  name="gpls-woo-rfq_checkout_button" id="gpls-woo-rfq_checkout_button"
                                         type="submit" class="button alt gpls-woo-rfq_checkout_button"
-                                        <?php /* RFQ-XSS-22 Submit Quote button styling.
+                                        <?php /*      22 Submit Quote button styling.
                                          * With RFQ Toolkit styling enabled, saved color options are combined into CSS and
                                          * JavaScript and passed through the cart style filter. The template prints the CSS
                                          * raw and emits the generated code as hover handlers.
@@ -683,9 +713,9 @@ $gpls_woo_rfq_cart = gpls_woo_rfq_get_item('gpls_woo_rfq_cart');
                                          * onmouseout="<?php echo  ($gpls_woo_rfq_styles['gpls_woo_rfq_page_submit_button_onmouseout']).';'. ($gpls_woo_rfq_styles['gpls_woo_rfq_page_submit_button_background_onmouseout']); ?>"
                                          */ ?>
                                         style="<?php echo esc_attr(safecss_filter_attr($gpls_woo_rfq_styles['gpls_woo_rfq_page_submit_button_styles'])); ?>" value="<?php /*
-                                         * Stored-XSS review - Stored XSS risk. The saved submit label is printed inside a
+                                         *           Stored XSS risk. The saved submit label is printed inside a
                                          * quoted value attribute. Settings text sanitization preserves quotes.
-                                         */ /* RFQ-XSS-13 Submit Quote button value.
+                                         */ /*      13 Submit Quote button value.
                                           * The saved button label is printed inside a quoted value attribute. A quote in the
                                           * label can end the attribute and introduce markup.
                                           *
@@ -693,7 +723,7 @@ $gpls_woo_rfq_cart = gpls_woo_rfq_get_item('gpls_woo_rfq_cart');
                                           * echo  ($button_text);
                                           */
                                          echo esc_attr($button_text); /*
-                                         * Suggested fix - Render the final filtered $button_text with esc_attr() inside
+                                         *      Render the final filtered $button_text with esc_attr() inside
                                          * the value attribute.
                                          */ ?>"
 
@@ -722,7 +752,7 @@ $gpls_woo_rfq_cart = gpls_woo_rfq_get_item('gpls_woo_rfq_cart');
                     $address_billing = explode(':',$base_address,2);
                 }
 
-                // RFQ-XSS-54 Default billing country in inline JavaScript.
+                //      54 Default billing country in inline JavaScript.
                 // The saved WooCommerce country value is placed directly inside a JavaScript string.
                 // Original code:
                 // $script = "
@@ -738,7 +768,7 @@ $gpls_woo_rfq_cart = gpls_woo_rfq_get_item('gpls_woo_rfq_cart');
                 //   jQuery('#rfq_state_select').attr('required',false);
                 //      }
                 // ";
-                // Suggested fix - Encode the country as a JSON string with script-safe escaping.
+                //      Encode the country as a JSON string with script-safe escaping.
                 $country_json = wp_json_encode($address_billing[0], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
                 $script = "
 
@@ -769,6 +799,9 @@ $gpls_woo_rfq_cart = gpls_woo_rfq_get_item('gpls_woo_rfq_cart');
 
 
         </div>
+    </form>
+    <form id="<?php echo esc_attr($remove_form_id); ?>" action="<?php echo esc_url($wc_get_update_url, array('http', 'https')); ?>" method="post">
+        <input type="hidden" name="gpls_woo_rfq_nonce" value="<?php echo esc_attr($nonce); ?>">
     </form>
     <div style="clear: both"></div>
 

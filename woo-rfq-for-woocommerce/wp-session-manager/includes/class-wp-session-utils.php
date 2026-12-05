@@ -32,7 +32,7 @@ if(!class_exists('RFQTK_WP_Session_Utils')){
         //db call ok; no-cache ok
         //custom table no wrappers or caching avaialable or needed
         // phpcs:disable WordPress.DB.DirectDatabaseQuery
-        // RFQ-SQL-01 Session count queries the wrong table.
+        //      01 Session count queries the wrong table.
         // The count targets the legacy nplugins1_sessions table, while this plugin creates
         // and writes npxyz2021_sessions. It also passes the integer returned by query() to
         // get_var(), which expects SQL or null.
@@ -144,14 +144,14 @@ if(!class_exists('RFQTK_WP_Session_Utils')){
             //db call ok; no-cache ok
             //custom table no wrappers or caching avaialable or needed
             // phpcs:disable WordPress.DB.DirectDatabaseQuery
-            // RFQ-SQL-09 Unscoped session expiration cleanup.
+            //      09 Unscoped session expiration cleanup.
             // SQL applies the session-type check only to empty rows, so the query can delete
             // expired rows owned by the other session handler in the shared table.
             // Original code:
             // $sessions = $wpdb->query($wpdb->prepare("delete FROM {$wpdb->base_prefix}npxyz2021_sessions
             //           WHERE  misc_value = %s and  option_value = %s or  expiration <= %s LIMIT %d  ",'rfq_session','a:0:{}',time(),$limit)); //db call ok
-            // Suggested fix - Apply the session type to both conditions and bind expiration as an integer.
-            // RFQ-SQL-14 Scheduled cleanup can miss older RFQ rows.
+            //      Apply the session type to both conditions and bind expiration as an integer.
+            //      14 Scheduled cleanup can miss older RFQ rows.
             // Older first inserts stored a serialized value in misc_value. An expired
             // row with that value is skipped by the RFQ type marker predicate.
             // $sessions = $wpdb->query($wpdb->prepare("delete FROM {$wpdb->base_prefix}npxyz2021_sessions
@@ -172,7 +172,7 @@ if(!class_exists('RFQTK_WP_Session_Utils')){
 
 
 
-            // RFQ-SQL-05 Session cleanup discards the SQL result.
+            //      05 Session cleanup discards the SQL result.
             // The delete query returns its affected-row count in $sessions, but the utility
             // reports zero even when rows were successfully deleted.
             // Original code:
@@ -210,7 +210,7 @@ if(!class_exists('RFQTK_WP_Session_Utils')){
         //   WordPress.DB.DirectDatabaseQuery
         //custom table no wrappers or caching avaialable or needed
         // phpcs:disable WordPress.DB.DirectDatabaseQuery
-        // RFQ-SQL-02 Delete all RFQ sessions uses a quoted limit.
+        //      02 Delete all RFQ sessions uses a quoted limit.
         // wpdb prepares the LIMIT operand with %s, so the generated SQL quotes a number in a
         // position that requires an integer. The LIKE pattern also treats literal
         // underscores as wildcards. The misc_value marker is also missing on first insert,
@@ -261,7 +261,7 @@ if(!class_exists('RFQTK_WP_Session_Utils')){
         //   WordPress.DB.DirectDatabaseQuery
         //custom table no wrappers or caching avaialable or needed
         // phpcs:disable WordPress.DB.DirectDatabaseQuery
-        // RFQ-SQL-03 Legacy cleanup uses a quoted limit.
+        //      03 Legacy cleanup uses a quoted limit.
         // wpdb prepares the LIMIT operand with %s, so the generated SQL quotes a number in a
         // position that requires an integer. The LIKE pattern also treats literal
         // underscores as wildcards. The misc_value marker is also missing on first insert,
@@ -298,7 +298,7 @@ if(!class_exists('RFQTK_WP_Session_Utils')){
         //   WordPress.DB.DirectDatabaseQuery
         //custom table no wrappers or caching avaialable or needed
         // phpcs:disable WordPress.DB.DirectDatabaseQuery
-        // RFQ-SQL-04 Session reset quotes a table-name fragment.
+        //      04 Session reset quotes a table-name fragment.
         // A string value placeholder quotes the suffix of the table name. This produces
         // malformed TRUNCATE syntax. The table name here comes from WordPress's configured
         // base prefix and a constant suffix.

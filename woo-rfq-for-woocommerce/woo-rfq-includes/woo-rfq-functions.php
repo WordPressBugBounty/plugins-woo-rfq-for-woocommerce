@@ -137,6 +137,8 @@ if (!function_exists('np_is_array')) {
     }
 }
 
+
+
 if (!function_exists('rfqtk_first_main')) {
     function rfqtk_first_main()
     {
@@ -152,6 +154,47 @@ if (!function_exists('rfqtk_first_main')) {
 
         return false;
     }
+}
+
+//      resolve the order only on WooCommerce's payment endpoint and apply its order and customer checks.
+function gpls_woo_rfq_is_authorized_order_pay()
+{
+    global $wp;
+
+    if (!did_action('wp') || wp_doing_ajax() || (defined('REST_REQUEST') && REST_REQUEST)
+        || !is_checkout() || !is_wc_endpoint_url('order-pay')
+        || !is_string($_GET['key'] ?? null)
+    ) {
+        return false;
+    }
+
+    $order_id = filter_var($wp->query_vars['order-pay'] ?? null, FILTER_VALIDATE_INT, array('options' => array('min_range' => 1)));
+    $order_key = wp_unslash($_GET['key']);
+    $order = $order_id ? wc_get_order($order_id) : false;
+
+    if (!$order instanceof WC_Order || $order->get_id() !== $order_id
+        || $order_key === '' || !hash_equals($order->get_order_key(), $order_key)
+        || !current_user_can('pay_for_order', $order_id)
+        || !$order->needs_payment() || $order->has_status('checkout-draft')
+    ) {
+        return false;
+    }
+
+    $verify_email = array(\Automattic\WooCommerce\Internal\Utilities\Users::class, 'should_user_verify_order_email');
+    if (!is_callable($verify_email)) {
+        // Older WooCommerce versions authorize payment through the order key and capability above.
+        return true;
+    }
+
+    $email = null;
+    if (!isset($_POST['woocommerce_pay'])
+        && is_string($_POST['check_submission'] ?? null) && is_string($_POST['email'] ?? null)
+        && wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['check_submission'])), 'wc_verify_email')
+    ) {
+        $email = sanitize_email(wp_unslash($_POST['email']));
+    }
+
+    return !$verify_email($order_id, $email, 'order-pay');
 }
 
 function gpls_woo_rfq_get_order_received_key()
@@ -801,14 +844,16 @@ if (!function_exists('gpls_rfq_remove_other_payment_gateways')) {
             return $available_gateways;
         }
 
-//  WordPress.Security.NonceVerification.Recommended
-        //WooCommerce payment page no nonce
-        // phpcs:disable
-        if (isset($_GET['pay_for_order'])) {
+        // Issue: a request flag exposed regular gateways during quote-only checkout.
+        // if (isset($_GET['pay_for_order'])) {
+        //     unset($available_gateways['gpls-rfq']);
+        //     return $available_gateways;
+        // }
+        //      enable regular gateways only when WooCommerce can accept payment for this existing order.
+        if (gpls_woo_rfq_is_authorized_order_pay()) {
             unset($available_gateways['gpls-rfq']);
             return $available_gateways;
         }
-// phpcs:enable
 
         $can_ask_quote = false;
 
@@ -842,9 +887,8 @@ if (!function_exists('gpls_rfq_remove_other_block_payment_gateways')) {
         if (is_admin()) {
             return $available_gateways;
         }
-//  WordPress.Security.NonceVerification.Recommended
-        //WooCommerce payment page no nonce
-        // phpcs:disable
+        // Issue: a request flag could remove the quote gateway while processing a new RFQ.
+        /*
         if (isset($_GET['pay_for_order'])) {
 
 
@@ -857,6 +901,8 @@ if (!function_exists('gpls_rfq_remove_other_block_payment_gateways')) {
 
             return $available_gateways;
         }
+        */
+        //      keep the quote gateway for new RFQ submissions. The available-gateways filter handles existing orders.
 
 
         $can_ask_quote = false;
@@ -2061,12 +2107,12 @@ function np_get_fav_rec($user_id)
     //custom table no wrappers or caching avaialable or needed
     //db call ok; no-cache ok
     // phpcs:ignore WordPress.DB.DirectDatabaseQuery
-    // RFQ-SQL-07 Favorites lookup interpolated the user ID.
+    //      07 Favorites lookup interpolated the user ID.
     // The former query relied on callers to supply an integer.
    // $faves_result = $wpdb->get_results("SELECT *
      //   FROM {$wpdb->base_prefix}npxyzfavs
      //   WHERE user_id = {$user_id}",ARRAY_A); //db call ok
-    // Suggested fix - Bind the user ID with the %d placeholder.
+    //      Bind the user ID with the %d placeholder.
      $faves_result = $wpdb->get_results($wpdb->prepare(
         "SELECT * FROM {$wpdb->base_prefix}npxyzfavs WHERE user_id = %d", $user_id
      ), ARRAY_A);//db call ok
@@ -2143,18 +2189,72 @@ function np_delete_fav_rec_by_product_id($product_id)
 }
 
 
-// RFQ-SEC-05 Guest favorites nonces were shared across anonymous sessions.
+//      05 Guest favorites nonces were shared across anonymous sessions.
 // The fixed action let any guest obtain a token accepted for other guest sessions.
-// Suggested fix - Include the current RFQ session ID in guest favorites nonce actions.
+//      Include the current RFQ session ID in guest favorites nonce actions.
 function gpls_woo_rfq_favorites_nonce_action($action)
 {
     return is_user_logged_in() ? $action : $action . ':' . gpls_woo_rfq_cart_tran_key();
 }
 
+// A fixed WordPress nonce action gives every guest the same cart form token.
+//      Give cart mutations their own action and bind guest tokens to the current RFQ session.
+function gpls_woo_rfq_cart_form_nonce_action()
+{
+    $action = 'gpls_woo_rfq_cart_form';
+    if (is_user_logged_in()) {
+        return $action;
+    }
+
+    $session_id = gpls_woo_rfq_cart_tran_key();
+    return is_string($session_id) && $session_id !== '' ? $action . ':' . $session_id : '';
+}
+
+function gpls_woo_rfq_verify_cart_form_nonce($nonce)
+{
+    if (!is_string($nonce) || $nonce === '') {
+        return false;
+    }
+
+    $action = gpls_woo_rfq_cart_form_nonce_action();
+    return $action !== '' && wp_verify_nonce(wp_unslash($nonce), $action);
+}
+
+function gpls_woo_rfq_can_view_product($product)
+{
+    if (!$product instanceof WC_Product || !$product->get_id()) {
+        return false;
+    }
+
+    $post = get_post($product->get_id());
+    if (!$post || !in_array($post->post_type, array('product', 'product_variation'), true)) {
+        return false;
+    }
+
+    $catalog_posts = array($post);
+    if ('product_variation' === $post->post_type) {
+        $parent = $post->post_parent ? get_post($post->post_parent) : null;
+        if (!$parent || 'product' !== $parent->post_type) {
+            return false;
+        }
+        $catalog_posts[] = $parent;
+    }
+
+    foreach ($catalog_posts as $catalog_post) {
+        if (in_array($catalog_post->post_status, array('trash', 'auto-draft'), true)
+            || ('publish' !== $catalog_post->post_status && !current_user_can('edit_post', $catalog_post->ID))
+            || post_password_required($catalog_post)) {
+            return false;
+        }
+    }
+
+    return true;
+}
+
 function gplswoo_ajax_add_to_favs()
 {
 
-    // RFQ-SEC-02 Favorites AJAX trusts request shape and product ID.
+    //      02 Favorites AJAX trusts request shape and product ID.
     // Malformed form data and missing products can interrupt the publicly reachable handler.
     // $data = $_POST['data'];
     //
@@ -2173,7 +2273,7 @@ function gplswoo_ajax_add_to_favs()
     // //    $_wpnonce = $query_params['_wpnonce'];
     //
     // }
-    // // Proposed fix: require POST and verify the nonce before any write.
+    // //     require POST and verify the nonce before any write.
     // $nonce = $query_params['_wpnonce'] ?? '';
     // if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST'
     // || !is_string($nonce) || !wp_verify_nonce($nonce, 'fav_id_nonce')) {
@@ -2193,7 +2293,7 @@ function gplswoo_ajax_add_to_favs()
     //
     // $gpls_woo_fav_array = array();
     // }
-    // Suggested fix - Require a POST with serialized form data and a valid session nonce and public product.
+    //      Require a POST with serialized form data and a valid session nonce and public product.
     $data = $_POST['data'] ?? null;
     if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST' || !is_string($data)) {
         wp_send_json_error('Invalid favorites request.', 400);
@@ -2207,7 +2307,10 @@ function gplswoo_ajax_add_to_favs()
 
     $product_id = filter_var($query_params['product_id'] ?? null, FILTER_VALIDATE_INT, array('options' => array('min_range' => 1)));
     $product = $product_id ? wc_get_product($product_id) : false;
-    if (!$product || 'publish' !== $product->get_status()) {
+    // A published variation can still have a restricted parent, and either post can require a password.
+    // if (!$product || 'publish' !== $product->get_status()) {
+    //      verify access to the product and its parent before storing the favorite.
+    if (!gpls_woo_rfq_can_view_product($product)) {
         wp_send_json_error('Invalid product.', 400);
     }
 
@@ -2289,13 +2392,16 @@ function gplswoo_add_user_login_action( $user_login, $user ) {
     foreach ($gpls_woo_fav_array as $product_id => $cart_item) {
         $product=wc_get_product($product_id);
 
-        if (!$product || 'publish' !== $product->get_status() || post_password_required($product->get_id())) {
+        // The old login migration checked only the variation's own status and password.
+        // if (!$product || 'publish' !== $product->get_status() || post_password_required($product->get_id())) {
+        //      recheck the product and its parent before copying a guest favorite to the account.
+        if (!gpls_woo_rfq_can_view_product($product)) {
             continue;
         }
         // Security review: wc_get_product() can return false for an invalid or deleted favorite.
         // Calling get_image_id() on that value can interrupt login during favorites migration.
         $image_id = $product->get_image_id();
-        // Proposed fix: move this guard above the image lookup.
+        //     move this guard above the image lookup.
         // if (!$product || 'publish' !== $product->get_status() || post_password_required($product->get_id())) {
         //     continue;
         // }

@@ -103,7 +103,7 @@ if (!class_exists('WC_Gateway_GPLS_Request_Quote') && class_exists('WC_Payment_G
                 // The write should be tied to the order already resolved by the WooCommerce hook.
                 // phpcs:ignore WordPress.Security.NonceVerification.Recommended
                // $order_key = sanitize_text_field( wp_unslash( $_GET['key'] ?? '' ) );// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-                // Proposed fix: replace the callback with a read-only render using the hook's order ID.
+                //     replace the callback with a read-only render using the hook's order ID.
                 // public function thankyou_page($order_id) {
                  //    $order = wc_get_order($order_id);
                  //    if ($order && $this->id === $order->get_payment_method() && $this->instructions) {
