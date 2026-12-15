@@ -189,20 +189,22 @@ if (!class_exists('gpls_woo_rfq_checkout')) {
 
         public function gpls_woo_woocommerce_thankyou_order_received_text($message, $order)
         {
-            //we verify nonce, order key and unique id key
-
-
-            if (is_object($order) == false || $order == null || $order == false || !$order) {
-
-                ob_start();
-
-                wc_get_template('woo-rfq/rfq-cart-empty.php',
-                    array('confirmation_message' => ''),
-                    '', gpls_woo_rfq_WOO_PATH);
-                //return;
-
-                echo ob_get_clean();
-                exit;
+            // WooCommerce calls this filter for purchases and may pass no order.
+            // Previously, a missing order rendered rfq-cart-empty.php and exited.
+            // For a purchase, normal_checkout required gpls_woo_rfq_nonce and ukey,
+            // which only quote redirects supply. This printed the message from
+            // rfq_cart_wordings_quote_request_currently_empty and stopped the receipt.
+            //
+            // Original status check, reached only AFTER validation and the empty-cart exit:
+            // if ($order && is_object($order) && !$is_empty && $order->get_status() == 'gplsquote-req') {
+            //     return $confirmation_message;
+            // } else {
+            //     return $message;
+            // }
+            //
+            // Preserve WooCommerce's message before reading or updating the quote session.
+            if (!($order instanceof WC_Order) || !$order->has_status('gplsquote-req')) {
+                return $message;
             }
 
             $is_empty = false;
@@ -219,20 +221,6 @@ if (!class_exists('gpls_woo_rfq_checkout')) {
 
                    $is_empty = true;
                }
-
-
-                if (is_object($order) == false || $order == null || $order == false || !$order) {
-
-                    ob_start();
-
-                    wc_get_template('woo-rfq/rfq-cart-empty.php',
-                        array('confirmation_message' => ''),
-                        '', gpls_woo_rfq_WOO_PATH);
-                    //return;
-
-                    echo ob_get_clean();
-                    exit;
-                }
 
 
                 $order_customer_id = $order->get_customer_id();
@@ -284,18 +272,9 @@ if (!class_exists('gpls_woo_rfq_checkout')) {
                     exit;
                 }
             }
-              //   wp_new_user_notification($gpls_woo_rfq_LQ['customer_id']);
-            //  wc_set_customer_auth_cookie($gpls_woo_rfq_LQ['customer_id']);
 
-            if ($order && is_object($order) && !$is_empty && $order->get_status() == 'gplsquote-req') {
-                $confirmation_message = get_option('gpls_woo_rfq_quote_submit_confirm_message', __('Your quote request has been successfully submitted!', 'woo-rfq-for-woocommerce'));
-                $confirmation_message = __($confirmation_message,'woo-rfq-for-woocommerce');
-
-                return $confirmation_message;
-
-            } else {
-                return $message;
-            }
+            $confirmation_message = get_option('gpls_woo_rfq_quote_submit_confirm_message', __('Your quote request has been successfully submitted!', 'woo-rfq-for-woocommerce'));
+            return __($confirmation_message, 'woo-rfq-for-woocommerce');
         }
 
         public function gpls_woo_woocommerce_before_checkout_form()

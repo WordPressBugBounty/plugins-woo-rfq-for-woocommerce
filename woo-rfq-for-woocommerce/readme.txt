@@ -3,10 +3,10 @@ Contributors: GPLSAVER
 Donate link: https://www.neahplugins.com/
 Tags: woocommerce quote request
 Requires at least: 6.3
-Tested up to: 7.1.5
+Tested up to: 7.2
 Requires PHP: 7.4
-WC tested up to: 11.3.1
-Stable tag: 2.4.20
+WC tested up to: 11.3.2
+Stable tag: 2.4.21
 License: GPLv2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -210,13 +210,16 @@ Automatic / manual the same way as installing
 16. single-product.png
 
 == Changelog ==
-= 2.4.20 12/5/2026 =
-multiple security fixes
+= 2.4.21 12/14/2026 =
+fix the wrong thankyou page after purchase.
+test 7.2 WC
+test WP 7.2
 
 == Upgrade Notice ==
-= 2.4.20 12/5/2026 =
-multiple security fixes
-
+= 2.4.21 12/14/2026 =
+fix the wrong thankyou page after purchase.
+test 7.2 WC
+test WP 7.2
 
 
 

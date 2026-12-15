@@ -1,4 +1,9 @@
 === Changelog ==
+= 2.4.21 12/14/2026 =
+fix the wrong thankyou page after purchase.
+test 7.2 WC
+test WP 7.2
+
 = 2.4.20 12/5/2026 =
 multiple security fixes
 

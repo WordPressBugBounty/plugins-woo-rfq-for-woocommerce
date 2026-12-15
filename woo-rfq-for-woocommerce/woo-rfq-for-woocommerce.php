@@ -2,16 +2,16 @@
 /**
  * Plugin Name: NP Quote Request for WooCommerce
  * Description: NP Quote Request for WooCommerce enables your customers to easily submit a quote request to your WooCommerce store. It is very flexible and can be used in a variety of store settings. NP Quote Request for WooCommerce enables you to generate leads and engage with your customers!
- * Version: 2.4.20
+ * Version: 2.4.21
  * Contributors: Neah Plugins,gplsaver
  * Author: Neah Plugins
  * Author URI: https://www.neahplugins.com/
  * Donate link: https://www.neahplugins.com/
  * Requires at least: 6.3
  * Requires Plugins: woocommerce
- * Tested up to: 7.1.5
+ * Tested up to: 7.2
  * Requires PHP: 7.4
- * WC tested up to: 11.3.1
+ * WC tested up to: 11.3.2
  * Text Domain: woo-rfq-for-woocommerce
  * Domain Path: /languages/
  * Copyright: 2018-2025 Neah Plugins.
@@ -23,7 +23,7 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  */
-
+//
 use Automattic\WooCommerce\StoreApi\StoreApi;
 use Automattic\WooCommerce\StoreApi\Schemas\ExtendSchema;
 use Automattic\WooCommerce\StoreApi\Schemas\V1\CartItemSchema;
@@ -32,6 +32,9 @@ use Automattic\WooCommerce\StoreApi\Schemas\V1\CartItemSchema;
 if (!defined('ABSPATH')) {
     exit;
 }
+
+//
+
 
 
 function gpls_woo_rfq_define_constants()
